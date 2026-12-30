@@ -303,3 +303,31 @@
   const yr = document.getElementById('footer-year');
   if (yr) yr.textContent = String(new Date().getFullYear());
 })();
+
+/* Research Desk: contact form composes an email in the visitor's own mail client (no server, no upload) */
+(() => {
+  'use strict';
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const subject = `Sample / pilot request — ${val('cf-service')} — ${val('cf-state') || 'state not specified'}`;
+    const body = [
+      'Hello SyntexHub Research Desk,',
+      '',
+      `Organisation / name: ${val('cf-name')}`,
+      `Service: ${val('cf-service')}`,
+      `State(s) and timeline: ${val('cf-state') || '—'}`,
+      '',
+      val('cf-msg') || '(no message)',
+      '',
+      `Reply to: ${val('cf-email')}`,
+    ].join('\n');
+    const href = `mailto:admin@syntexhub.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const status = document.getElementById('cf-status');
+    if (status) status.textContent = 'Your email app should open now with the request filled in. If it did not, copy admin@syntexhub.com and send the details directly.';
+    window.location.href = href;
+  });
+})();
