@@ -559,6 +559,9 @@ body {
   align-items: center;
   gap: 0.5rem;
 }
+.mini-btn-row[hidden] {
+  display: none;
+}
 .copy .tip--dark {
   color: var(--verify);
 }
