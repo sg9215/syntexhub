@@ -1,0 +1,6 @@
+VoucherNo,Date,Payee,Category,LinkedAssetID,PaymentMode,FromElectionAcct,Reference,AmountINR,ComplianceStatus,Flags
+INV-2027-001,2027-01-12,Studio Vendor Alpha (Demo),Digital Production & Editing,AST-2027-001,Election A/c RTGS/NEFT,true,UTR-DEMO-88412,42000,COMPLIANT,
+INV-2027-002,2027-01-14,Regional Media Buyer Beta (Demo),Paid Digital / Social Media,AST-2027-002,Election A/c A/c-Payee Cheque,true,CHQ-001482,65000,COMPLIANT,
+INV-2027-003,2027-01-15,Field Runner Petty Cash (Demo),Petty Field Expense,,Cash,true,PCV-004,6500,FLAGGED,"Cumulative payee cash ₹12,000 > ₹10,000"
+INV-2027-004,2027-01-16,Field Runner Petty Cash (Demo),Petty Field Expense,,Cash,true,PCV-009,5500,FLAGGED,"Cumulative payee cash ₹12,000 > ₹10,000"
+INV-2027-005,2027-01-17,Volunteer Design Support (Demo),In-Kind / Discounted Value,AST-2027-005,In-Kind (Notional Value),true,Fair market rate card ref #DK-02,8000,COMPLIANT,

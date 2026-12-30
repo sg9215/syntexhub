@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>SyntexHub Compliance Desk — O40 Pre-Certification &amp; Expenditure Tracker (Demo)</title>
+  <meta name="description" content="Offline-first, non-partisan campaign compliance operations tracker: MCMC pre-certification log, SHA-256 master-freeze verification, AI-disclosure & consent register, Section 126 silence-period freeze plan, and Rule 90 / ₹10,000 candidate expenditure ledger.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a5f'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,sans-serif' font-size='22' font-weight='700' fill='%23ffffff'%3EO40%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Strictly non-partisan daylight ledger palette */
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-inset: #f1f5f9;
+      --border: #d8dee6;
+      --border-strong: #b8c2cf;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-faint: #6b7280;
+      --accent: #1e3a5f;         /* neutral deep slate-navy */
+      --accent-hover: #162c48;
+      --accent-soft: #ebf1f7;
+      --ok: #0f766e;             /* slate-teal for verified states */
+      --ok-soft: #e6f4f2;
+      --warn: #92400e;
+      --warn-border: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #991b1b;
+      --bad-border: #dc2626;
+      --bad-soft: #fee2e2;
+      --info: #1d4e89;
+      --info-soft: #e8f1fa;
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+      --shadow-md: 0 8px 24px rgb(15 23 42 / 0.12);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      background: var(--bg);
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Focus visibility */
+    :is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid #1d4e89;
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 1000;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-inline-size: 0;
+    }
+    .brand-mark {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      margin: 0.125rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Notices */
+    .banner-row {
+      max-inline-size: 1320px;
+      margin: 1rem auto 0;
+      padding-inline: 1.25rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+    .notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.875rem;
+    }
+    .notice--info {
+      background: var(--info-soft);
+      border-color: #bfd6ee;
+      color: #133863;
+    }
+    .notice--warn {
+      background: var(--warn-soft);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .notice--bad {
+      background: var(--bad-soft);
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+    .notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 0.75);
+      border: 1px solid currentColor;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Main container */
+    .shell {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+      padding: 1rem 1.25rem 3rem;
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.875rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      margin: 0.25rem 0 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-value.is-bad { color: var(--bad); }
+    .kpi-value.is-warn { color: var(--warn); }
+    .kpi-value.is-ok { color: var(--ok); }
+    .kpi-meta {
+      margin: 0.25rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-faint);
+    }
+
+    /* Tabs (Modern Web Guidance pattern) */
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .tabs {
+      display: block;
+    }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.25rem;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding-inline: 0.5rem;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2.5rem;
+      --fade-size: 2.5rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+    }
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+    @supports (animation-timeline: scroll()) {
+      .tablist {
+        mask:
+          linear-gradient(black, black) no-clip subtract,
+          linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+          linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+        animation: reveal-fade-start linear both, hide-fade-end linear both;
+        animation-timeline: scroll(self inline);
+        animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      }
+    }
+    @keyframes reveal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+    @keyframes hide-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0.9rem 1.05rem;
+      min-block-size: 48px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.45rem;
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Do not put padding/border/bg directly on [role="tabpanel"] so hidden="until-found" leaves zero empty strip */
+    .panel-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-block-start: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-block-size: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-inset);
+      border-color: #94a3b8;
+    }
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn--primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn--danger {
+      color: var(--bad);
+      border-color: #fca5a5;
+      background: #fff;
+    }
+    .btn--danger:hover {
+      background: var(--bad-soft);
+    }
+    .btn--sm {
+      min-block-size: 32px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    /* Section toolbar & filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.875rem;
+      margin-block-end: 1rem;
+    }
+    .toolbar-heading h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .toolbar-heading p {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.625rem;
+      padding: 0.75rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-block-end: 1rem;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 150px;
+      flex: 1 1 160px;
+    }
+    .filter-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .filter-group :is(input, select),
+    .field :is(input, select, textarea) {
+      font: inherit;
+      font-size: max(1rem, 0.9rem);
+      padding: 0.5rem 0.65rem;
+      min-block-size: 40px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      inline-size: 100%;
+    }
+    .filter-group :is(input, select) {
+      font-size: 0.875rem;
+    }
+
+    /* Tables (Responsive + Sortable) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 72vh);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      container-type: inline-size;
+      background: var(--surface);
+    }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.85rem;
+      min-inline-size: 920px;
+    }
+    table.compact-table {
+      min-inline-size: 760px;
+    }
+    caption {
+      text-align: start;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-block-end: 1px solid var(--border);
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-inset);
+    }
+    thead th {
+      text-align: start;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #334155;
+      padding: 0.65rem 0.75rem;
+      border-block-end: 1px solid var(--border-strong);
+      white-space: nowrap;
+      background: var(--surface-inset);
+    }
+    thead th:has(> button) {
+      padding: 0;
+    }
+    thead th > button {
+      appearance: none;
+      inline-size: 100%;
+      min-block-size: 40px;
+      padding: 0.65rem 0.75rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      font-weight: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+    thead th > button:hover {
+      background: #e2e8f0;
+    }
+    .sort-icon {
+      display: inline-block;
+      font-size: 0.7rem;
+      opacity: 0.4;
+      flex: none;
+    }
+    .sort-icon::after {
+      content: "↕";
+    }
+    th[aria-sort="ascending"] .sort-icon {
+      opacity: 1;
+      color: var(--accent);
+    }
+    th[aria-sort="ascending"] .sort-icon::after {
+      content: "↑";
+    }
+    th[aria-sort="descending"] .sort-icon {
+      opacity: 1;
+      color: var(--accent);
+    }
+    th[aria-sort="descending"] .sort-icon::after {
+      content: "↓";
+    }
+    tbody th,
+    tbody td {
+      padding: 0.7rem 0.75rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+      text-align: start;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      z-index: 1;
+      font-weight: 600;
+      white-space: nowrap;
+      border-inline-end: 1px solid #edf0f4;
+    }
+    tbody tr:hover td,
+    tbody tr:hover th {
+      background: #f8fafc;
+    }
+    tbody tr:last-child td,
+    tbody tr:last-child th {
+      border-block-end: 0;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .cell-sub {
+      display: block;
+      margin-block-start: 0.15rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge--ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: #99d5ce;
+    }
+    .badge--warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #fcd34d;
+    }
+    .badge--bad {
+      background: var(--bad-soft);
+      color: var(--bad);
+      border-color: #fca5a5;
+    }
+    .badge--neutral {
+      background: var(--surface-inset);
+      color: #334155;
+      border-color: var(--border);
+    }
+
+    /* Responsive stacked card layout inside narrow containers */
+    @container (width < 680px) {
+      .table-wrapper table {
+        min-inline-size: 0;
+        inline-size: 100%;
+      }
+      .table-wrapper table,
+      .table-wrapper caption,
+      .table-wrapper thead,
+      .table-wrapper tbody,
+      .table-wrapper tr,
+      .table-wrapper th,
+      .table-wrapper td {
+        display: block;
+        inline-size: 100%;
+      }
+      .table-wrapper thead {
+        display: none;
+      }
+      .table-wrapper tbody {
+        padding: 0.65rem;
+      }
+      .table-wrapper tbody tr {
+        margin-block-end: 0.85rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .table-wrapper tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        inset-inline-start: auto;
+        z-index: 2;
+        background: var(--surface-inset);
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--border);
+      }
+      .table-wrapper tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        text-align: start;
+        overflow-wrap: break-word;
+      }
+      .table-wrapper tbody td .num {
+        white-space: nowrap;
+      }
+      .table-wrapper tbody td::before {
+        content: attr(data-label);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--text-faint);
+        text-align: start;
+      }
+    }
+
+    /* Copy button pattern */
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      vertical-align: middle;
+    }
+    .copy-button {
+      appearance: none;
+      min-inline-size: 28px;
+      min-block-size: 28px;
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .copy-button:hover {
+      background: var(--surface-inset);
+    }
+    .copy-button[data-copied] {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .copy-button[data-failed] {
+      border-color: var(--bad);
+      color: var(--bad);
+      background: var(--bad-soft);
+    }
+    .copy .tip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ok);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .copy-button[data-copied] + .tip {
+      opacity: 1;
+      color: var(--ok);
+    }
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+      color: var(--bad);
+    }
+
+    /* SHA-256 Master-Freeze Workbench */
+    .card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-block-start: 1rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0 0 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .hash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.875rem;
+    }
+    .hash-output {
+      margin-block-start: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      overflow-wrap: break-word;
+    }
+    .hash-output .mono {
+      word-break: break-all;
+    }
+
+    /* Ceiling progress bar */
+    .ceiling-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.875rem;
+      margin-block-end: 1rem;
+    }
+    .meter {
+      inline-size: 100%;
+      block-size: 10px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      overflow: hidden;
+      margin-block: 0.5rem 0.35rem;
+      border: 1px solid var(--border);
+    }
+    .meter-fill {
+      block-size: 100%;
+      background: var(--ok);
+      transition: inline-size 0.25s ease;
+    }
+    .meter-fill.is-warn { background: var(--warn-border); }
+    .meter-fill.is-bad { background: var(--bad-border); }
+
+    /* Two-column editorial layout for report/checklist */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      margin-block-end: 0.5rem;
+    }
+    .checklist-item input[type="checkbox"] {
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      margin-block-start: 0.15rem;
+      flex: none;
+      accent-color: var(--accent);
+    }
+    .checklist-item label {
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .checklist-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-block-start: 0.1rem;
+    }
+
+    /* Native Dialog */
+    dialog {
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      max-inline-size: min(640px, 94vw);
+      inline-size: 100%;
+      max-block-size: 90svh;
+      background: var(--surface);
+      color: var(--text);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgb(15 23 42 / 0.45);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .dialog-head h1 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .dialog-body {
+      padding: 1.15rem 1.25rem;
+      overflow-y: auto;
+      max-block-size: calc(90svh - 140px);
+    }
+    .dialog-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding: 0.85rem 1.25rem;
+      border-block-start: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-block-end: 0.75rem;
+    }
+    .field-full {
+      grid-column: 1 / -1;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .err-msg {
+      font-size: 0.78rem;
+      color: var(--bad);
+      font-weight: 600;
+      min-block-size: 1em;
+    }
+    .field input:user-invalid,
+    .field select:user-invalid,
+    .field textarea:user-invalid,
+    .field [aria-invalid="true"] {
+      border-color: var(--bad-border);
+      background: #fff7f7;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      margin: 0 0 0.85rem;
+    }
+    legend {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding-inline: 0.35rem;
+      color: var(--accent);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-block-end: 0.45rem;
+    }
+    .check-row:last-child {
+      margin-block-end: 0;
+    }
+    .check-row input {
+      inline-size: 1.05rem;
+      block-size: 1.05rem;
+      margin-block-start: 0.15rem;
+      accent-color: var(--accent);
+      flex: none;
+    }
+    .check-row label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-inline-size: 1320px;
+      margin: 0 auto 2rem;
+      padding-inline: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .report-pre {
+      background: var(--surface-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .toast-region {
+      position: fixed;
+      inset-block-end: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 900;
+      max-inline-size: min(380px, 90vw);
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast-region.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-region, .meter-fill, .btn, .copy .tip {
+        transition: none;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar .header-actions,
+      .tablist,
+      .filter-bar,
+      .btn,
+      .copy-button,
+      .hash-card,
+      .toast-region,
+      .no-print {
+        display: none !important;
+      }
+      [role="tabpanel"] {
+        display: block !important;
+      }
+      .panel-inner {
+        border: 0;
+        box-shadow: none;
+        padding: 0.5rem 0;
+        margin-block-end: 1.5rem;
+      }
+      .table-wrapper {
+        max-block-size: none;
+        overflow: visible;
+      }
+      table { min-inline-size: 0; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to tracker workspace</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">O40</div>
+        <div>
+          <h1 class="brand-title">SyntexHub Compliance Desk</h1>
+          <p class="brand-sub">White-Label Pre-Certification, SHA-256 Master Freeze, Silence-Period &amp; Expenditure Ledger</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <a href="index.html" class="btn">← Home</a>
+        <button type="button" class="btn" id="btn-export-bundle">Export JSON Bundle</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only">
+        </label>
+        <button type="button" class="btn" id="btn-reset-demo">Reset Demo Data</button>
+        <button type="button" class="btn btn--primary" id="btn-print-brief">Print Weekly Brief</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner-row">
+    <div class="notice notice--info" role="note">
+      <div>
+        <strong>Neutrality &amp; Privacy Notice:</strong> This demo runs <strong>100% locally in your browser</strong> (zero server uploads, zero voter PII, zero external scripts). Sample rows use synthetic placeholder names.
+        <strong>Operational tracking software only — not legal or tax advice.</strong> Verify bracketed regulatory items in the Brief tab with a practising CA / election lawyer before contracting.
+      </div>
+      <span class="notice-pill">Demo · 2027 Assembly Ready</span>
+    </div>
+    <div id="global-alert-banner" class="notice notice--bad" role="alert" hidden></div>
+  </div>
+
+  <main id="main-content" class="shell">
+    <!-- Live summary strip -->
+    <section aria-label="Compliance summary metrics" class="kpi-grid">
+      <div class="kpi-card">
+        <p class="kpi-label">Tracked Paid Assets</p>
+        <p class="kpi-value" id="kpi-assets">0</p>
+        <p class="kpi-meta" id="kpi-assets-meta">0 certified · 0 pending</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Publish Gates Blocked</p>
+        <p class="kpi-value" id="kpi-blocked">0</p>
+        <p class="kpi-meta" id="kpi-blocked-meta">Uncertified, AI consent, or MCC flags</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Candidate Spend Logged</p>
+        <p class="kpi-value" id="kpi-spend">₹0</p>
+        <p class="kpi-meta" id="kpi-spend-meta">Rule 90 ceiling monitoring active</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">&gt;₹10k Cash / Mode Flags</p>
+        <p class="kpi-value" id="kpi-cash-flags">0</p>
+        <p class="kpi-meta">Non-cash electronic rule per Candidate Handbook</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Silence-Period Windows</p>
+        <p class="kpi-value" id="kpi-silence">0</p>
+        <p class="kpi-meta" id="kpi-silence-meta">Sec. 126 48-hour freeze plans</p>
+      </div>
+    </section>
+
+    <!-- Main tabbed interface -->
+    <div class="tabs">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Compliance desk modules">
+        <button type="button" role="tab" id="tab-precert" aria-selected="true" focusgroupstart class="tab-btn">
+          Pre-Cert &amp; Asset Log <span class="tab-count" id="count-precert">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-expenditure" aria-selected="false" class="tab-btn">
+          Candidate Expenditure <span class="tab-count" id="count-expenditure">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-silence" aria-selected="false" class="tab-btn">
+          Silence-Period Plan <span class="tab-count" id="count-silence">0</span>
+        </button>
+        <button type="button" role="tab" id="tab-brief" aria-selected="false" class="tab-btn">
+          Weekly Brief &amp; Checklist
+        </button>
+      </div>
+
+      <!-- TAB 1: Pre-Certification & Asset Log -->
+      <div role="tabpanel" id="panel-precert" aria-labelledby="tab-precert" tabindex="0">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-heading">
+              <h2>MCMC Pre-Certification, AI-Disclosure &amp; Master-Freeze Log</h2>
+              <p>Enforces the white-label rule (filed in client's name, never vendor's), 3-day vs. 7-day lead times, AI consent logs, and SHA-256 master integrity.</p>
+            </div>
+            <div class="action-cluster no-print">
+              <button type="button" class="btn" id="btn-export-precert-csv">Export CSV</button>
+              <button type="button" class="btn btn--primary" id="btn-add-asset">+ Add Asset</button>
+            </div>
+          </div>
+
+          <search>
+            <form class="filter-bar" id="precert-filter-form" action="#" method="GET">
+              <div class="filter-group">
+                <label for="f-asset-q">Search ID, title, certificate or filer</label>
+                <input type="search" id="f-asset-q" name="q" placeholder="e.g. AST-2027-001 or Social" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="filter-group">
+                <label for="f-asset-state">State / Cluster</label>
+                <select id="f-asset-state" name="state">
+                  <option value="">All states</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh (Early 2027)</option>
+                  <option value="Punjab">Punjab (Early 2027)</option>
+                  <option value="Uttarakhand">Uttarakhand (Early 2027)</option>
+                  <option value="Goa">Goa (Early 2027)</option>
+                  <option value="Manipur">Manipur (Early 2027)</option>
+                  <option value="Himachal Pradesh">Himachal Pradesh (Late 2027)</option>
+                  <option value="Gujarat">Gujarat (Late 2027)</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="f-asset-status">Compliance Status</label>
+                <select id="f-asset-status" name="status">
+                  <option value="">All statuses</option>
+                  <option value="Certified">Certified (Ready)</option>
+                  <option value="Pending">Pending MCMC</option>
+                  <option value="Blocked">Blocked / Flagged</option>
+                  <option value="Frozen">Frozen (Sec. 126)</option>
+                </select>
+              </div>
+              <button type="button" class="btn" id="btn-clear-asset-filters">Clear</button>
+            </form>
+          </search>
+
+          <div class="sr-only" role="status" id="asset-sort-status"></div>
+          <div tabindex="0" role="region" aria-labelledby="precert-caption" class="table-wrapper">
+            <table id="precert-table">
+              <caption id="precert-caption">Asset-level pre-certification &amp; content audit log (synthetic demo records)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text"><button type="button" commandfor="precert-table" command="--sort" aria-description="Sortable">Asset ID <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="precert-table" command="--sort" aria-description="Sortable">Creative &amp; State <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="precert-table" command="--sort" aria-description="Sortable">Media &amp; Filer <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="precert-table" command="--sort" aria-description="Sortable">Lead SLA &amp; Earliest Live <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col">MCMC Cert #</th>
+                  <th scope="col">AI / MCC</th>
+                  <th scope="col">Master Hash (SHA-256)</th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="precert-table" command="--sort" aria-description="Sortable">Gate Status <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="precert-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Offline SHA-256 Master Freeze & Tamper Check -->
+          <section class="card hash-card" aria-labelledby="hash-workbench-title">
+            <h3 id="hash-workbench-title">SHA-256 Master-Freeze &amp; Tamper Check (100% Local)</h3>
+            <p>
+              <strong>Rule:</strong> <em>"Freeze the master before certification: a certified ad that is later edited is an uncertified ad."</em>
+              Compute a cryptographic fingerprint of any video, image, audio, or script right in your browser (the file never leaves your computer) and attach or verify it against a logged Asset ID.
+            </p>
+            <div class="hash-grid">
+              <div>
+                <div class="field">
+                  <label for="hash-target-asset">1. Select Asset to Freeze or Verify</label>
+                  <select id="hash-target-asset"></select>
+                </div>
+                <div class="field">
+                  <label for="hash-file-input">2. Pick Master File (MP4, PNG, WAV, PDF, TXT)</label>
+                  <input type="file" id="hash-file-input">
+                </div>
+                <div class="action-cluster">
+                  <button type="button" class="btn btn--primary" id="btn-bind-hash" disabled>Save as Frozen Master Hash</button>
+                  <button type="button" class="btn" id="btn-verify-hash" disabled>Verify Against Stored Hash</button>
+                </div>
+              </div>
+              <div>
+                <div class="field">
+                  <label for="hash-computed-text">Or Hash Script / SMS Copy Directly</label>
+                  <textarea id="hash-computed-text" rows="2" placeholder="Paste final attested transcript or SMS text to compute SHA-256..."></textarea>
+                </div>
+                <button type="button" class="btn btn--sm" id="btn-hash-text">Compute Text SHA-256</button>
+                <div class="hash-output" id="hash-result-box" role="status" aria-live="polite">
+                  No file hashed yet. Select a file or paste transcript text above.
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB 2: Candidate Expenditure Register -->
+      <div role="tabpanel" id="panel-expenditure" aria-labelledby="tab-expenditure" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-heading">
+              <h2>Candidate Expenditure Register &amp; ₹10,000 Payment-Mode Guard</h2>
+              <p>Tracks cash, election bank account transfers, and fair-value in-kind contributions against Rule 90 ceilings, plus 3 inspection readiness checkpoints and the 30-day Section 78 lodging deadline.</p>
+            </div>
+            <div class="action-cluster no-print">
+              <button type="button" class="btn" id="btn-export-exp-csv">Export CSV</button>
+              <button type="button" class="btn btn--primary" id="btn-add-expense">+ Log Expenditure</button>
+            </div>
+          </div>
+
+          <div class="ceiling-grid">
+            <div class="card" style="margin-block-start:0;">
+              <div class="field" style="margin-block-end:0.4rem;">
+                <label for="exp-state-config">Active Constituency Rule 90 Ceiling</label>
+                <select id="exp-state-config">
+                  <option value="4000000|UP / Punjab / Uttarakhand / HP / Gujarat (Assembly)">₹40,00,000 — Assembly (UP, Punjab, UK, HP, Gujarat)</option>
+                  <option value="2800000|Goa / Manipur (Assembly)">₹28,00,000 — Assembly (Goa, Manipur)</option>
+                  <option value="9500000|Large States (Parliamentary)">₹95,00,000 — Parliamentary (Large States)</option>
+                  <option value="7500000|Goa (Parliamentary)">₹75,00,000 — Parliamentary (Goa)</option>
+                </select>
+              </div>
+              <div class="meter" aria-hidden="true"><div class="meter-fill" id="ceiling-meter-fill" style="inline-size:0%;"></div></div>
+              <p class="hint" id="ceiling-summary" style="margin:0;">₹0 / ₹40,00,000 (0.0% used)</p>
+            </div>
+            <div class="card" style="margin-block-start:0;">
+              <h3 style="font-size:0.9rem;">Payment-Mode Breakdown</h3>
+              <p style="margin-block-end:0.35rem;font-size:0.84rem;" id="exp-breakdown-text">Bank (Election A/c): ₹0 · Cash: ₹0 · In-Kind: ₹0</p>
+              <p class="hint" style="margin:0;"><strong>Rule (Candidate Handbook 2023):</strong> Cash is limited to <strong>₹10,000 total per single payee</strong> across the entire election. All expenses &gt;₹10,000 must go by account-payee cheque, draft, RTGS, NEFT, or electronic mode from the candidate's separate election bank account.</p>
+            </div>
+            <div class="card" style="margin-block-start:0;">
+              <h3 style="font-size:0.9rem;">Inspection &amp; 30-Day Filing</h3>
+              <div class="field" style="margin-block-end:0.35rem;">
+                <label for="exp-result-date">Expected Result Date (Sec. 78 Clock)</label>
+                <input type="date" id="exp-result-date" value="2027-03-10">
+              </div>
+              <p class="hint" id="exp-lodging-text" style="margin:0;">Final lodging due within 30 days of declaration of result (disqualification risk under Sec. 10A). Register inspected at least 3× during campaign.</p>
+            </div>
+          </div>
+
+          <div class="sr-only" role="status" id="exp-sort-status"></div>
+          <div tabindex="0" role="region" aria-labelledby="exp-caption" class="table-wrapper">
+            <table id="exp-table">
+              <caption id="exp-caption">Day-to-day election expenditure entries (bank, cash, and in-kind valuation)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text"><button type="button" commandfor="exp-table" command="--sort" aria-description="Sortable">Voucher # <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="exp-table" command="--sort" aria-description="Sortable">Date <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="exp-table" command="--sort" aria-description="Sortable">Payee / Vendor <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col">Category &amp; Asset Link</th>
+                  <th scope="col">Mode &amp; Bank Ref</th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="exp-table" command="--sort" aria-description="Sortable">Amount (₹) <span class="sort-icon" aria-hidden="true"></span></button></th>
+                  <th scope="col">Compliance Check</th>
+                  <th scope="col" class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="exp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Section 126 Silence-Period Freeze Plan -->
+      <div role="tabpanel" id="panel-silence" aria-labelledby="tab-silence" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-heading">
+              <h2>Section 126 Silence-Period Freeze &amp; Takedown Matrix</h2>
+              <p>Section 126 binds <strong>"any person"</strong> for the 48 hours ending with close of poll in a polling area. Auto-computes exact IST freeze start and tracks ad/post pause confirmations.</p>
+            </div>
+            <div class="action-cluster no-print">
+              <button type="button" class="btn btn--primary" id="btn-add-silence">+ Add Constituency Phase</button>
+            </div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="silence-caption" class="table-wrapper">
+            <table id="silence-table" class="compact-table">
+              <caption id="silence-caption">Per-constituency 48-hour silence-period blackout schedule (IST)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Phase / Constituency</th>
+                  <th scope="col">Poll Close (IST)</th>
+                  <th scope="col">48h Freeze Starts (IST)</th>
+                  <th scope="col">Channels Paused</th>
+                  <th scope="col">Exit/Opinion Poll Hold</th>
+                  <th scope="col">Freeze Status</th>
+                  <th scope="col" class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="silence-tbody"></tbody>
+            </table>
+          </div>
+
+          <section class="card" aria-labelledby="freeze-memo-heading">
+            <h3 id="freeze-memo-heading">Copyable War-Room Freeze Directive (Template)</h3>
+            <p>Send to creative, paid-media, and messaging leads before the 48-hour window opens.</p>
+            <pre class="report-pre" id="freeze-memo-text"></pre>
+            <div style="margin-block-start:0.65rem;" class="no-print">
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="freeze-memo-text" aria-label="Copy silence-period freeze memo">Copy Memo</button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- TAB 4: Weekly Brief & Checklist -->
+      <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" hidden="until-found">
+        <div class="panel-inner">
+          <div class="toolbar">
+            <div class="toolbar-heading">
+              <h2>Weekly Compliance Brief, Sign-Off Checklist &amp; Legal Verification</h2>
+              <p>Print-ready summary for the agency project director, legal cell, and candidate's election agent.</p>
+            </div>
+            <div class="action-cluster no-print">
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="weekly-brief-text" aria-label="Copy weekly compliance brief">Copy Brief Text</button>
+                <span class="tip" role="status"></span>
+              </span>
+              <button type="button" class="btn btn--primary" id="btn-print-brief-2">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <pre class="report-pre" id="weekly-brief-text" style="margin-block-end:1.25rem;"></pre>
+
+          <div class="two-col">
+            <section class="card" style="margin-block-start:0;" aria-labelledby="vendor-checklist-title">
+              <h3 id="vendor-checklist-title">Engagement Control Checklist (Table 13.4)</h3>
+              <p>Check off and archive per work order (persisted locally in your browser).</p>
+              <div id="checklist-container"></div>
+            </section>
+            <section class="card" style="margin-block-start:0;" aria-labelledby="unverified-box-title">
+              <h3 id="unverified-box-title">Practitioner Verification Required ([U] Items · Ch. 13.13)</h3>
+              <p>Confirm these items with a CA / election lawyer before quoting rates or signing contracts:</p>
+              <ul style="margin:0;padding-inline-start:1.2rem;font-size:0.84rem;display:grid;gap:0.45rem;color:var(--text);">
+                <li><strong>Tax &amp; MSME:</strong> GST rate for services, registration threshold, e-invoicing limit, TDS rates (194C/194J/194H/194R), cash limits (269ST/40A(3)), Sec. 43B(h) payment condition.</li>
+                <li><strong>Data Protection:</strong> Commencement dates of DPDP Rules 2025, notice/breach/penalty rules, and electoral-roll reuse restrictions.</li>
+                <li><strong>Platform Policies:</strong> Current Meta, Google, and WhatsApp political-ad verification, messaging bans, and IT Rules synthetic-content amendments.</li>
+                <li><strong>Commission Orders:</strong> Full official text of March 2026 all-media pre-certification order, reported April 2026 print extension, 2024 deepfake advisory, and AI-disclosure orders.</li>
+                <li><strong>Telecom:</strong> TRAI Regulation 35A traceability text, DLT header/template whitelisting, 1600-series rules, and whether any political exemption exists.</li>
+                <li><strong>Local &amp; Labour:</strong> EPF/ESI thresholds, professional tax, Shops &amp; Establishments rules, music collecting-society tariffs, Flag Code, and Election Symbols Order.</li>
+              </ul>
+              <hr style="border:0;border-block-start:1px solid var(--border);margin-block:0.9rem;">
+              <h4 style="margin:0 0 0.35rem;font-size:0.88rem;color:var(--bad);">Absolute Red Lines (Refuse Without Discussion)</h4>
+              <p style="margin:0;font-size:0.82rem;color:var(--text-muted);">
+                No deepfakes or unconsented voice cloning · No watermark removal · No fake engagement/bots · No bulk WhatsApp/SMS spam or unregistered SIM gateways · No electoral-roll scraping or personal data resale · No caste/religion/communal hatred appeals · No cash &gt;₹10,000 or unrecorded invoices · Never submit MCMC pre-certification in the vendor's own name.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>SyntexHub Compliance Desk</strong> · Neutral O40 Operations Sample (v1.0) · Offline-First Single-File Edition</span>
+    <span>Data saved locally in browser <code>localStorage</code> · Zero telemetry · Contact: <a href="mailto:admin@syntexhub.com" style="color:inherit;"><code>admin@syntexhub.com</code></a> · <a href="terms.html" style="color:inherit;">Terms</a> · <a href="privacy.html" style="color:inherit;">Privacy</a></span>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast-region" role="status" aria-live="polite"></div>
+
+  <!-- MODAL 1: Add/Edit Asset -->
+  <dialog id="asset-dialog" closedby="any" aria-labelledby="asset-dialog-title">
+    <form id="asset-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h1 id="asset-dialog-title">Add Paid / Campaign Asset</h1>
+        <button type="button" class="btn btn--sm" id="asset-dialog-close" aria-label="Close modal">Close</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="a-edit-index" value="-1">
+        <div class="form-grid">
+          <div class="field">
+            <label for="a-id">Asset ID <span aria-hidden="true">*</span></label>
+            <input type="text" id="a-id" name="assetId" required placeholder="e.g. AST-2027-006" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-describedby="a-id-err">
+            <span class="err-msg" id="a-id-err"></span>
+          </div>
+          <div class="field">
+            <label for="a-state">State <span aria-hidden="true">*</span></label>
+            <select id="a-state" name="state" required>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="Goa">Goa</option>
+              <option value="Manipur">Manipur</option>
+              <option value="Himachal Pradesh">Himachal Pradesh</option>
+              <option value="Gujarat">Gujarat</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="a-title">Asset / Creative Title <span aria-hidden="true">*</span></label>
+            <input type="text" id="a-title" name="title" required placeholder="e.g. Booth turnout awareness reel (30s)" aria-describedby="a-title-err">
+            <span class="err-msg" id="a-title-err"></span>
+          </div>
+          <div class="field">
+            <label for="a-media">Media / Platform</label>
+            <select id="a-media" name="media">
+              <option value="Social Video">Social Video (Reels / YouTube)</option>
+              <option value="Digital Ad">Paid Digital Ad (Meta / Google)</option>
+              <option value="Bulk SMS / Voice">Bulk SMS / Voice Message</option>
+              <option value="TV / Cable">TV / Cable / Radio</option>
+              <option value="Print">Print Newspaper / Pamphlet</option>
+              <option value="Static Graphic">Static Graphic / Carousel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="a-applicant-type">Applicant Category (Lead Time)</label>
+            <select id="a-applicant-type" name="applicantType">
+              <option value="party_candidate">Registered Party / Candidate (3-day lead)</option>
+              <option value="other">Other Person / Unregistered (7-day lead)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="a-filer">Client Filer Name (NOT Vendor) <span aria-hidden="true">*</span></label>
+            <input type="text" id="a-filer" name="filer" required placeholder="e.g. Demo Civic Unit A — Agent" aria-describedby="a-filer-hint a-filer-err">
+            <span class="hint" id="a-filer-hint">White-label rule: application must go in the client's name.</span>
+            <span class="err-msg" id="a-filer-err"></span>
+          </div>
+          <div class="field">
+            <label for="a-submit-date">MCMC Submission Date <span aria-hidden="true">*</span></label>
+            <input type="date" id="a-submit-date" name="submitDate" required>
+          </div>
+          <div class="field">
+            <label for="a-cert">MCMC Certificate # (blank if pending)</label>
+            <input type="text" id="a-cert" name="certNo" placeholder="e.g. MCMC/DEMO/2027/104" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="a-committee">Approving Committee</label>
+            <input type="text" id="a-committee" name="committee" placeholder="e.g. District MCMC Cell (Demo)">
+          </div>
+          <div class="field">
+            <label for="a-est-cost">Est. Prod + Media Cost (₹)</label>
+            <input type="number" id="a-est-cost" name="estCost" min="0" step="100" value="0">
+          </div>
+          <div class="field">
+            <label for="a-status">Workflow Status</label>
+            <select id="a-status" name="workflowStatus">
+              <option value="Pending">Pending MCMC</option>
+              <option value="Certified">Certified</option>
+              <option value="Frozen">Frozen (Sec. 126)</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="a-approver">Named Client Manager Approval Ref</label>
+            <input type="text" id="a-approver" name="approver" placeholder="e.g. Email approval #2027-01-12 by Project Lead (Demo)">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>AI Disclosure &amp; Consent Controls</legend>
+          <div class="check-row">
+            <input type="checkbox" id="a-is-ai" name="isAi">
+            <label for="a-is-ai">Contains AI-generated / synthetic audio, image, video, or dubbed voice</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="a-ai-label" name="aiLabel">
+            <label for="a-ai-label">AI-disclosure label stamped in deliverable &amp; platform metadata (watermark intact)</label>
+          </div>
+          <div class="field" style="margin-block:0.45rem 0;">
+            <label for="a-consent-ref">Written Voice/Likeness Consent File Ref (required if AI checked)</label>
+            <input type="text" id="a-consent-ref" name="consentRef" placeholder="e.g. CONSENT-2027-004 (signed PDF on client drive)">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Model Code Pre-Check (Required to Clear Publish Gate)</legend>
+          <div class="check-row">
+            <input type="checkbox" id="a-mcc-neutral" name="mccNeutral" checked>
+            <label for="a-mcc-neutral">No appeal to caste, religion, or communal enmity (RPA Sec. 125)</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="a-mcc-govt" name="mccGovt" checked>
+            <label for="a-mcc-govt">No misuse of government resources or public-funded advertising</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="a-mcc-clean" name="mccClean" checked>
+            <label for="a-mcc-clean">No fabricated quote, unverified accusation, or impersonation (IT Act Sec. 66D)</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="a-vendor-own" name="vendorOwn">
+            <label for="a-vendor-own">Warning flag: Released under vendor's own name (MUST stay unchecked for white-label work)</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="asset-dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="asset-dialog-save">Save Asset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 2: Add/Edit Expense -->
+  <dialog id="exp-dialog" closedby="any" aria-labelledby="exp-dialog-title">
+    <form id="exp-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h1 id="exp-dialog-title">Log Candidate Expenditure Entry</h1>
+        <button type="button" class="btn btn--sm" id="exp-dialog-close" aria-label="Close modal">Close</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="e-edit-index" value="-1">
+        <div class="form-grid">
+          <div class="field">
+            <label for="e-voucher">Voucher / Invoice # <span aria-hidden="true">*</span></label>
+            <input type="text" id="e-voucher" required placeholder="e.g. INV-2027-015" aria-describedby="e-voucher-err">
+            <span class="err-msg" id="e-voucher-err"></span>
+          </div>
+          <div class="field">
+            <label for="e-date">Date <span aria-hidden="true">*</span></label>
+            <input type="date" id="e-date" required>
+          </div>
+          <div class="field field-full">
+            <label for="e-payee">Payee / Vendor Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="e-payee" required placeholder="e.g. Studio Vendor Alpha (Demo)" aria-describedby="e-payee-err">
+            <span class="err-msg" id="e-payee-err"></span>
+          </div>
+          <div class="field">
+            <label for="e-category">Expense Category</label>
+            <select id="e-category">
+              <option value="Digital Production & Editing">Digital Production &amp; Editing</option>
+              <option value="Paid Digital / Social Media">Paid Digital / Social Media</option>
+              <option value="Print & Outdoor Material">Print &amp; Outdoor Material</option>
+              <option value="Compliance Operations Desk">Compliance Operations Desk</option>
+              <option value="Bulk SMS / IVR (Certified)">Bulk SMS / IVR (Certified)</option>
+              <option value="In-Kind / Discounted Value">In-Kind / Discounted Value</option>
+              <option value="Petty Field Expense">Petty Field Expense</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="e-asset-ref">Linked Asset ID (optional)</label>
+            <input type="text" id="e-asset-ref" placeholder="e.g. AST-2027-001">
+          </div>
+          <div class="field">
+            <label for="e-mode">Payment Mode <span aria-hidden="true">*</span></label>
+            <select id="e-mode" required>
+              <option value="Election A/c RTGS/NEFT">Election A/c — RTGS / NEFT</option>
+              <option value="Election A/c A/c-Payee Cheque">Election A/c — A/c-Payee Cheque</option>
+              <option value="Election A/c UPI/Electronic">Election A/c — Electronic / UPI</option>
+              <option value="Cash">Cash (Max ₹10,000 total/payee)</option>
+              <option value="In-Kind (Notional Value)">In-Kind (Fair Value Logged)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="e-amount">Amount (₹ INR) <span aria-hidden="true">*</span></label>
+            <input type="number" id="e-amount" required min="1" step="1" placeholder="e.g. 25000" aria-describedby="e-amount-err">
+            <span class="err-msg" id="e-amount-err"></span>
+          </div>
+          <div class="field field-full">
+            <label for="e-ref">UTR / Cheque # / Valuation Basis</label>
+            <input type="text" id="e-ref" placeholder="e.g. UTR-DEMO-88412 or Market rate sheet ref">
+          </div>
+          <div class="field field-full">
+            <div class="check-row">
+              <input type="checkbox" id="e-election-acct" checked>
+              <label for="e-election-acct">Paid strictly from candidate's dedicated election bank account (or petty cash ≤₹10k / in-kind)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="exp-dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save Entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 3: Add/Edit Silence-Period Window -->
+  <dialog id="silence-dialog" closedby="any" aria-labelledby="silence-dialog-title">
+    <form id="silence-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h1 id="silence-dialog-title">Add Silence-Period Freeze Plan</h1>
+        <button type="button" class="btn btn--sm" id="silence-dialog-close" aria-label="Close modal">Close</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="s-edit-index" value="-1">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="s-phase">State, Phase &amp; Constituency <span aria-hidden="true">*</span></label>
+            <input type="text" id="s-phase" required placeholder="e.g. Punjab — Single Phase — Sample AC-04">
+          </div>
+          <div class="field">
+            <label for="s-poll-close">Hour Fixed for Close of Poll (IST) <span aria-hidden="true">*</span></label>
+            <input type="datetime-local" id="s-poll-close" required value="2027-02-18T18:00">
+            <span class="hint">48-hour freeze start is computed automatically.</span>
+          </div>
+          <div class="field">
+            <label for="s-status">Execution Status</label>
+            <select id="s-status">
+              <option value="Scheduled">Scheduled (Rehearsed)</option>
+              <option value="Freeze Active">Freeze Active (48h Window)</option>
+              <option value="Verified Complete">Verified Complete</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <fieldset>
+              <legend>Channels Paused / Takedown Verified</legend>
+              <div class="check-row"><input type="checkbox" id="s-ch-ads" checked><label for="s-ch-ads">Paid digital ads (Meta / Google / YouTube) paused</label></div>
+              <div class="check-row"><input type="checkbox" id="s-ch-social" checked><label for="s-ch-social">Scheduled social posts, Reels &amp; boosts frozen</label></div>
+              <div class="check-row"><input type="checkbox" id="s-ch-sms"><label for="s-ch-sms">Bulk SMS / Voice / IVR queues halted</label></div>
+              <div class="check-row"><input type="checkbox" id="s-ch-poll" checked><label for="s-ch-poll">Opinion-poll / exit-poll publication hold confirmed</label></div>
+            </fieldset>
+          </div>
+          <div class="field field-full">
+            <label for="s-note">Proof / Takedown Log Reference</label>
+            <input type="text" id="s-note" placeholder="e.g. Screenshot folder freeze-AC04-proof.zip">
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="silence-dialog-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary">Save Plan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'syntexhub_o40_compliance_demo_v1';
+      const inrFmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+      const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+      let lastCopyMsg = '';
+      let lastHashedDigest = '';
+      let toastTimer = null;
+
+      /* Synthetic, strictly non-partisan sample data */
+      const CHECKLIST_ITEMS = [
+        { id: 'c1', stage: 'Before Start', text: 'Signed NDA & neutral work order before any material is shared', ref: 'Confidentiality & enforceability' },
+        { id: 'c2', stage: 'Before Start', text: 'Payer identified & banking channel agreed (>₹10k from election bank A/c)', ref: 'Candidate Handbook 2023' },
+        { id: 'c3', stage: 'Before Start', text: 'Data-processing terms & client-side storage confirmed (zero voter-roll reuse)', ref: 'Data protection & ethics' },
+        { id: 'c4', stage: 'Each Delivery', text: 'Model Code content check passed & logged on every creative', ref: 'Avoid takedowns / Sec. 125' },
+        { id: 'c5', stage: 'Each Delivery', text: 'MCMC pre-certification # recorded in client name; master SHA-256 frozen', ref: 'All-media rule (Mar 2026 [P])' },
+        { id: 'c6', stage: 'Each Delivery', text: 'AI-generated content labelled; written consent on file; watermark intact', ref: 'Disclosure & IT Act Sec. 66D' },
+        { id: 'c7', stage: 'Each Delivery', text: 'Written approval trail captured from named client manager', ref: 'Dispute audit protection' },
+        { id: 'c8', stage: 'Monthly', text: 'Invoice, tax details & deliverable statement ready for expenditure register', ref: 'Sec. 77 / 3× inspections' },
+        { id: 'c9', stage: '48h Pre-Poll', text: 'Silence-period freeze & takedown plan rehearsed per phase/constituency', ref: 'Sec. 126 binds "any person"' },
+        { id: 'c10', stage: 'Post-Result', text: 'Final statement of work delivered ahead of 30-day lodging deadline', ref: 'Sec. 78 / Sec. 10A risk' },
+        { id: 'c11', stage: 'End', text: 'Client files returned & written data deletion certificate issued', ref: 'Data minimisation & trust' }
+      ];
+
+      function defaultState() {
+        return {
+          ceilingValue: '4000000|UP / Punjab / Uttarakhand / HP / Gujarat (Assembly)',
+          resultDate: '2027-03-10',
+          assets: [
+            {
+              id: 'AST-2027-001',
+              state: 'Uttar Pradesh',
+              title: 'Constituency voter-turnout explainer reel (45s)',
+              media: 'Social Video',
+              applicantType: 'party_candidate',
+              filer: 'Demo Civic Unit A — Election Agent',
+              submitDate: '2027-01-12',
+              certNo: 'MCMC/DEMO/UP/014',
+              committee: 'District MCMC Cell (Sample)',
+              estCost: 42000,
+              workflowStatus: 'Certified',
+              approver: 'Mail #2027-01-11 — Project Director',
+              isAi: false,
+              aiLabel: false,
+              consentRef: '',
+              mccNeutral: true,
+              mccGovt: true,
+              mccClean: true,
+              vendorOwn: false,
+              sha256: 'd3863ee56c45f19bc3079c49b9d62e7a0b808a690576528cd15669990aee2676',
+              hashSource: 'master_reel_v1_frozen.mp4 (demo digest)',
+              hashLockedAt: '2027-01-12 11:20 IST'
+            },
+            {
+              id: 'AST-2027-002',
+              state: 'Punjab',
+              title: 'Local manifesto summary — Punjabi voiceover cut',
+              media: 'Digital Ad',
+              applicantType: 'party_candidate',
+              filer: 'Demo Civic Unit B — Authorised Signatory',
+              submitDate: '2027-01-14',
+              certNo: 'MCMC/DEMO/PB/009',
+              committee: 'State MCMC Panel (Sample)',
+              estCost: 65000,
+              workflowStatus: 'Certified',
+              approver: 'Mail #2027-01-13 — Media Lead',
+              isAi: true,
+              aiLabel: true,
+              consentRef: 'CONSENT-DEMO-022 (signed PDF)',
+              mccNeutral: true,
+              mccGovt: true,
+              mccClean: true,
+              vendorOwn: false,
+              sha256: 'bceade85555481610a9497e9973f8a15aa0223b9a62955d896b0de554d208943',
+              hashSource: 'pb_dubbed_ad_final.mp4 (demo digest)',
+              hashLockedAt: '2027-01-14 09:45 IST'
+            },
+            {
+              id: 'AST-2027-003',
+              state: 'Goa',
+              title: 'Bulk SMS polling-date reminder (Konkani + English)',
+              media: 'Bulk SMS / Voice',
+              applicantType: 'party_candidate',
+              filer: 'Demo Civic Unit C — Candidate Agent',
+              submitDate: '2027-01-16',
+              certNo: '',
+              committee: 'District MCMC Cell (Sample)',
+              estCost: 18500,
+              workflowStatus: 'Pending',
+              approver: 'Pending DLT template proof',
+              isAi: false,
+              aiLabel: false,
+              consentRef: '',
+              mccNeutral: true,
+              mccGovt: true,
+              mccClean: true,
+              vendorOwn: false,
+              sha256: '',
+              hashSource: '',
+              hashLockedAt: ''
+            },
+            {
+              id: 'AST-2027-004',
+              state: 'Uttarakhand',
+              title: 'AI-voiced regional greeting clip (missing consent demo)',
+              media: 'Social Video',
+              applicantType: 'other',
+              filer: 'Unregistered Civic Forum (Demo)',
+              submitDate: '2027-01-15',
+              certNo: '',
+              committee: 'State MCMC Panel (Sample)',
+              estCost: 22000,
+              workflowStatus: 'Pending',
+              approver: 'Held by compliance gate',
+              isAi: true,
+              aiLabel: false,
+              consentRef: '',
+              mccNeutral: true,
+              mccGovt: true,
+              mccClean: true,
+              vendorOwn: false,
+              sha256: '',
+              hashSource: '',
+              hashLockedAt: ''
+            },
+            {
+              id: 'AST-2027-005',
+              state: 'Himachal Pradesh',
+              title: 'Municipal town-hall recap graphic series',
+              media: 'Print',
+              applicantType: 'party_candidate',
+              filer: 'Demo Civic Unit A — Election Agent',
+              submitDate: '2027-01-10',
+              certNo: 'MCMC/DEMO/HP/031',
+              committee: 'District MCMC Cell (Sample)',
+              estCost: 14000,
+              workflowStatus: 'Frozen',
+              approver: 'Frozen for rehearsal',
+              isAi: false,
+              aiLabel: false,
+              consentRef: '',
+              mccNeutral: true,
+              mccGovt: true,
+              mccClean: true,
+              vendorOwn: false,
+              sha256: '89df6162558dc5d2ebb30a4745501eb989ffd193370632e1ee30229c411a127b',
+              hashSource: 'hp_print_master_v2.pdf (demo digest)',
+              hashLockedAt: '2027-01-10 17:05 IST'
+            }
+          ],
+          expenses: [
+            {
+              voucher: 'INV-2027-001',
+              date: '2027-01-12',
+              payee: 'Studio Vendor Alpha (Demo)',
+              category: 'Digital Production & Editing',
+              assetRef: 'AST-2027-001',
+              mode: 'Election A/c RTGS/NEFT',
+              amount: 42000,
+              ref: 'UTR-DEMO-88412',
+              fromElectionAcct: true
+            },
+            {
+              voucher: 'INV-2027-002',
+              date: '2027-01-14',
+              payee: 'Regional Media Buyer Beta (Demo)',
+              category: 'Paid Digital / Social Media',
+              assetRef: 'AST-2027-002',
+              mode: 'Election A/c A/c-Payee Cheque',
+              amount: 65000,
+              ref: 'CHQ-001482',
+              fromElectionAcct: true
+            },
+            {
+              voucher: 'INV-2027-003',
+              date: '2027-01-15',
+              payee: 'Field Runner Petty Cash (Demo)',
+              category: 'Petty Field Expense',
+              assetRef: '',
+              mode: 'Cash',
+              amount: 6500,
+              ref: 'PCV-004',
+              fromElectionAcct: true
+            },
+            {
+              voucher: 'INV-2027-004',
+              date: '2027-01-16',
+              payee: 'Field Runner Petty Cash (Demo)',
+              category: 'Petty Field Expense',
+              assetRef: '',
+              mode: 'Cash',
+              amount: 5500,
+              ref: 'PCV-009 (triggers cumulative >₹10k demo alert)',
+              fromElectionAcct: true
+            },
+            {
+              voucher: 'INV-2027-005',
+              date: '2027-01-17',
+              payee: 'Volunteer Design Support (Demo)',
+              category: 'In-Kind / Discounted Value',
+              assetRef: 'AST-2027-005',
+              mode: 'In-Kind (Notional Value)',
+              amount: 8000,
+              ref: 'Fair market rate card ref #DK-02',
+              fromElectionAcct: true
+            }
+          ],
+          silence: [
+            {
+              phase: 'Sample AC-01 — Uttar Pradesh (Phase 1 Demo)',
+              pollClose: '2027-02-14T18:00',
+              status: 'Scheduled',
+              chAds: true,
+              chSocial: true,
+              chSms: false,
+              chPoll: true,
+              note: 'Dry-run freeze sheet reviewed with agency ops'
+            },
+            {
+              phase: 'Sample AC-04 — Punjab (Single Phase Demo)',
+              pollClose: '2027-02-18T18:00',
+              status: 'Scheduled',
+              chAds: true,
+              chSocial: true,
+              chSms: true,
+              chPoll: true,
+              note: 'Scheduled posts queue locked in staging'
+            }
+          ],
+          checklist: { c1: true, c2: true, c4: true }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.assets) || !Array.isArray(parsed.expenses)) return defaultState();
+          return parsed;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2800);
+      }
+
+      function addDays(isoDate, days) {
+        if (!isoDate) return '—';
+        const d = new Date(isoDate + 'T00:00:00');
+        if (Number.isNaN(d.getTime())) return '—';
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function formatIstMinus48(dtLocal) {
+        if (!dtLocal) return '—';
+        const d = new Date(dtLocal);
+        if (Number.isNaN(d.getTime())) return '—';
+        const freeze = new Date(d.getTime() - 48 * 60 * 60 * 1000);
+        const fmt = (x) => {
+          const pad = (n) => String(n).padStart(2, '0');
+          return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())} ${pad(x.getHours())}:${pad(x.getMinutes())} IST`;
+        };
+        return { close: fmt(d), start: fmt(freeze) };
+      }
+
+      function evaluateAsset(a) {
+        const reasons = [];
+        if (a.vendorOwn) reasons.push('White-label trap: filed in vendor name');
+        if (!a.mccNeutral || !a.mccGovt || !a.mccClean) reasons.push('Model Code check incomplete');
+        if (a.isAi && (!a.aiLabel || !(a.consentRef || '').trim())) reasons.push('AI label or written consent missing');
+        if (a.workflowStatus === 'Certified' && !(a.certNo || '').trim()) reasons.push('Missing MCMC certificate #');
+        if (a.workflowStatus === 'Certified' && !a.sha256) reasons.push('Master SHA-256 not frozen');
+
+        if (reasons.length > 0) return { status: 'Blocked', label: 'BLOCKED', cls: 'badge--bad', reasons };
+        if (a.workflowStatus === 'Frozen') return { status: 'Frozen', label: 'FROZEN (Sec. 126)', cls: 'badge--neutral', reasons: ['Paused for silence period'] };
+        if (a.workflowStatus === 'Certified') return { status: 'Certified', label: 'CERTIFIED / READY', cls: 'badge--ok', reasons: ['All gates cleared'] };
+        return { status: 'Pending', label: 'PENDING MCMC', cls: 'badge--warn', reasons: ['Awaiting committee decision'] };
+      }
+
+      function computeCashTotals() {
+        const cashByPayee = new Map();
+        for (const e of state.expenses) {
+          if (e.mode === 'Cash') {
+            const key = e.payee.trim().toLowerCase();
+            cashByPayee.set(key, (cashByPayee.get(key) || 0) + Number(e.amount || 0));
+          }
+        }
+        return cashByPayee;
+      }
+
+      function evaluateExpense(e, cashByPayee) {
+        const amt = Number(e.amount || 0);
+        const key = e.payee.trim().toLowerCase();
+        const cumCash = cashByPayee.get(key) || 0;
+        const flags = [];
+        if (e.mode === 'Cash' && amt > 10000) flags.push('Single cash payment > ₹10,000');
+        else if (e.mode === 'Cash' && cumCash > 10000) flags.push(`Cumulative payee cash ₹${cumCash.toLocaleString('en-IN')} > ₹10,000`);
+        if (e.mode !== 'Cash' && e.mode !== 'In-Kind (Notional Value)' && !e.fromElectionAcct) {
+          flags.push('Not routed via election bank account');
+        }
+        if (amt > 10000 && e.mode !== 'In-Kind (Notional Value)' && !(e.ref || '').trim()) {
+          flags.push('Missing UTR / Cheque reference');
+        }
+        return flags;
+      }
+
+      function escapeCsv(val) {
+        const s = String(val ?? '');
+        if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+        return s;
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* Safe DOM helper */
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === 'class') node.className = v;
+          else if (k === 'text') node.textContent = v;
+          else if (k.startsWith('data-')) node.setAttribute(k, v);
+          else if (k === 'disabled' && v) node.disabled = true;
+          else if (k === 'checked') node.checked = Boolean(v);
+          else if (v !== null && v !== undefined && v !== false) node.setAttribute(k, String(v));
+        }
+        for (const c of children) {
+          if (c !== null && c !== undefined) node.append(c);
+        }
+        return node;
+      }
+
+      /* Render all sections */
+      function renderAll() {
+        renderAssets();
+        renderHashSelect();
+        renderExpenses();
+        renderSilence();
+        renderChecklist();
+        renderBrief();
+        renderSummary();
+      }
+
+      function renderSummary() {
+        const evals = state.assets.map(evaluateAsset);
+        const certCount = evals.filter(e => e.status === 'Certified').length;
+        const blockedCount = evals.filter(e => e.status === 'Blocked').length;
+        const pendingCount = evals.filter(e => e.status === 'Pending').length;
+
+        document.getElementById('kpi-assets').textContent = String(state.assets.length);
+        document.getElementById('kpi-assets-meta').textContent = `${certCount} certified · ${pendingCount} pending`;
+        document.getElementById('count-precert').textContent = String(state.assets.length);
+
+        const blockedEl = document.getElementById('kpi-blocked');
+        blockedEl.textContent = String(blockedCount);
+        blockedEl.className = 'kpi-value ' + (blockedCount > 0 ? 'is-bad' : 'is-ok');
+
+        const cashByPayee = computeCashTotals();
+        const totalSpend = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+        const expFlagsCount = state.expenses.reduce((n, e) => n + (evaluateExpense(e, cashByPayee).length > 0 ? 1 : 0), 0);
+
+        document.getElementById('kpi-spend').textContent = inrFmt.format(totalSpend);
+        document.getElementById('count-expenditure').textContent = String(state.expenses.length);
+        const cfEl = document.getElementById('kpi-cash-flags');
+        cfEl.textContent = String(expFlagsCount);
+        cfEl.className = 'kpi-value ' + (expFlagsCount > 0 ? 'is-bad' : 'is-ok');
+
+        document.getElementById('kpi-silence').textContent = String(state.silence.length);
+        document.getElementById('count-silence').textContent = String(state.silence.length);
+
+        const alertBanner = document.getElementById('global-alert-banner');
+        const alerts = [];
+        if (blockedCount > 0) alerts.push(`${blockedCount} asset(s) blocked by compliance gate`);
+        if (expFlagsCount > 0) alerts.push(`${expFlagsCount} expenditure entry(s) flagged (>₹10k cash / payment-mode check)`);
+        if (alerts.length > 0) {
+          alertBanner.hidden = false;
+          alertBanner.textContent = `Action required before publication / inspection: ${alerts.join(' · ')}.`;
+        } else {
+          alertBanner.hidden = true;
+        }
+      }
+
+      function renderAssets() {
+        const q = document.getElementById('f-asset-q').value.trim().toLowerCase();
+        const st = document.getElementById('f-asset-state').value;
+        const statusFilter = document.getElementById('f-asset-status').value;
+        const tbody = document.getElementById('precert-tbody');
+        tbody.innerHTML = '';
+
+        state.assets.forEach((a, idx) => {
+          const ev = evaluateAsset(a);
+          if (st && a.state !== st) return;
+          if (statusFilter && ev.status !== statusFilter) return;
+          if (q) {
+            const hay = `${a.id} ${a.title} ${a.state} ${a.media} ${a.filer} ${a.certNo} ${ev.reasons.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+
+          const leadDays = a.applicantType === 'other' ? 7 : 3;
+          const earliest = addDays(a.submitDate, leadDays);
+          const slaDue = addDays(a.submitDate, 2);
+
+          const hashCell = a.sha256
+            ? el('td', { 'data-label': 'Master Hash' }, [
+                el('span', { class: 'mono', text: a.sha256.slice(0, 14) + '…' }),
+                el('span', { class: 'cell-sub', text: a.hashSource || 'Frozen' }),
+                el('span', { class: 'sr-only', id: `sha-full-${idx}`, text: a.sha256 }),
+                el('span', { class: 'copy no-print', style: 'margin-top:4px;' }, [
+                  el('button', { type: 'button', class: 'copy-button', command: '--copy', commandfor: `sha-full-${idx}`, 'aria-label': `Copy SHA-256 hash for ${a.id}`, text: 'Copy SHA' }),
+                  el('span', { class: 'tip', role: 'status' })
+                ])
+              ])
+            : el('td', { 'data-label': 'Master Hash' }, [
+                el('span', { class: 'badge badge--warn', text: 'Unfrozen' }),
+                el('span', { class: 'cell-sub', text: 'Hash master below' })
+              ]);
+
+          const aiMccKids = [
+            el('span', { class: `badge ${a.isAi ? (a.aiLabel && a.consentRef ? 'badge--ok' : 'badge--bad') : 'badge--neutral'}`, text: a.isAi ? (a.aiLabel && a.consentRef ? 'AI Labelled + Consent' : 'AI Flag!') : 'Non-AI' }),
+            el('span', { class: 'cell-sub', text: (a.mccNeutral && a.mccGovt && a.mccClean) ? 'MCC check: Pass' : 'MCC check: Incomplete' })
+          ];
+          if (a.vendorOwn) aiMccKids.push(el('span', { class: 'badge badge--bad', style: 'margin-top:3px;', text: 'Vendor-name trap!' }));
+
+          const tr = el('tr', {}, [
+            el('th', { scope: 'row', 'data-value': a.id }, [
+              el('span', { class: 'mono', text: a.id }),
+              el('span', { class: 'cell-sub', text: inrFmt.format(a.estCost || 0) })
+            ]),
+            el('td', { 'data-label': 'Creative & State', 'data-value': a.title }, [
+              el('strong', { text: a.title }),
+              el('span', { class: 'cell-sub', text: `${a.state} · Approver: ${a.approver || 'Pending'}` })
+            ]),
+            el('td', { 'data-label': 'Media & Filer', 'data-value': a.media }, [
+              el('span', { text: a.media }),
+              el('span', { class: 'cell-sub', text: a.filer })
+            ]),
+            el('td', { 'data-label': 'Lead SLA & Live', 'data-value': earliest }, [
+              el('span', { class: 'num', text: `Live ≥ ${earliest}` }),
+              el('span', { class: 'cell-sub' }, [
+                document.createTextNode(`${leadDays}d lead · 2d SLA: `),
+                el('span', { class: 'num', text: slaDue })
+              ])
+            ]),
+            el('td', { 'data-label': 'MCMC Cert #' }, [
+              el('span', { class: 'mono', text: a.certNo || 'Pending' }),
+              el('span', { class: 'cell-sub', text: a.committee || '—' })
+            ]),
+            el('td', { 'data-label': 'AI / MCC' }, aiMccKids),
+            hashCell,
+            el('td', { 'data-label': 'Gate Status', 'data-value': ev.label }, [
+              el('span', { class: `badge ${ev.cls}`, text: ev.label }),
+              el('span', { class: 'cell-sub', text: ev.reasons.join('; ') })
+            ]),
+            el('td', { 'data-label': 'Actions', class: 'no-print' }, [
+              el('div', { class: 'action-cluster' }, [
+                el('button', { type: 'button', class: 'btn btn--sm', 'data-action': 'edit-asset', 'data-idx': idx, text: 'Edit' }),
+                el('button', { type: 'button', class: 'btn btn--sm btn--danger', 'data-action': 'del-asset', 'data-idx': idx, text: 'Delete' })
+              ])
+            ])
+          ]);
+          tbody.append(tr);
+        });
+
+        if (!tbody.children.length) {
+          tbody.append(el('tr', {}, [
+            el('td', { colspan: '9', style: 'text-align:center;color:var(--text-muted);padding:1.5rem;', text: 'No matching assets found. Clear filters or click "+ Add Asset".' })
+          ]));
+        }
+      }
+
+      function renderHashSelect() {
+        const sel = document.getElementById('hash-target-asset');
+        const prev = sel.value;
+        sel.innerHTML = '';
+        state.assets.forEach((a, i) => {
+          sel.append(el('option', { value: String(i), text: `${a.id} — ${a.title.slice(0, 48)}` }));
+        });
+        if (prev && Number(prev) < state.assets.length) sel.value = prev;
+      }
+
+      function renderExpenses() {
+        const [ceilingStr, ceilingLabel] = state.ceilingValue.split('|');
+        const ceiling = Number(ceilingStr) || 4000000;
+        const cashByPayee = computeCashTotals();
+        let total = 0, bank = 0, cash = 0, inKind = 0;
+
+        const tbody = document.getElementById('exp-tbody');
+        tbody.innerHTML = '';
+
+        state.expenses.forEach((e, idx) => {
+          const amt = Number(e.amount || 0);
+          total += amt;
+          if (e.mode === 'Cash') cash += amt;
+          else if (e.mode === 'In-Kind (Notional Value)') inKind += amt;
+          else bank += amt;
+
+          const flags = evaluateExpense(e, cashByPayee);
+          const tr = el('tr', {}, [
+            el('th', { scope: 'row', 'data-value': e.voucher }, [el('span', { class: 'mono', text: e.voucher })]),
+            el('td', { 'data-label': 'Date', 'data-value': e.date, class: 'num', text: e.date }),
+            el('td', { 'data-label': 'Payee', 'data-value': e.payee }, [
+              el('strong', { text: e.payee }),
+              e.mode === 'Cash' ? el('span', { class: 'cell-sub', text: `Cumulative cash: ${inrFmt.format(cashByPayee.get(e.payee.trim().toLowerCase()) || 0)}` }) : null
+            ]),
+            el('td', { 'data-label': 'Category' }, [
+              el('span', { text: e.category }),
+              e.assetRef ? el('span', { class: 'cell-sub mono', text: `Asset: ${e.assetRef}` }) : null
+            ]),
+            el('td', { 'data-label': 'Mode & Ref' }, [
+              el('span', { text: e.mode }),
+              el('span', { class: 'cell-sub mono', text: e.ref || 'No ref recorded' })
+            ]),
+            el('td', { 'data-label': 'Amount', 'data-value': String(amt), class: 'num' }, [
+              el('strong', { text: inrFmt.format(amt) })
+            ]),
+            el('td', { 'data-label': 'Compliance Check' }, flags.length > 0
+              ? [el('span', { class: 'badge badge--bad', text: 'FLAGGED' }), el('span', { class: 'cell-sub', text: flags.join('; ') })]
+              : [el('span', { class: 'badge badge--ok', text: 'COMPLIANT' }), el('span', { class: 'cell-sub', text: 'Mode & limit OK' })]
+            ),
+            el('td', { 'data-label': 'Actions', class: 'no-print' }, [
+              el('div', { class: 'action-cluster' }, [
+                el('button', { type: 'button', class: 'btn btn--sm', 'data-action': 'edit-exp', 'data-idx': idx, text: 'Edit' }),
+                el('button', { type: 'button', class: 'btn btn--sm btn--danger', 'data-action': 'del-exp', 'data-idx': idx, text: 'Delete' })
+              ])
+            ])
+          ]);
+          tbody.append(tr);
+        });
+
+        const pct = Math.min(100, (total / ceiling) * 100);
+        const fill = document.getElementById('ceiling-meter-fill');
+        fill.style.inlineSize = `${pct.toFixed(1)}%`;
+        fill.className = 'meter-fill ' + (pct >= 90 ? 'is-bad' : pct >= 70 ? 'is-warn' : '');
+        document.getElementById('ceiling-summary').textContent = `${inrFmt.format(total)} / ${inrFmt.format(ceiling)} (${pct.toFixed(1)}% of ${ceilingLabel})`;
+        document.getElementById('exp-breakdown-text').textContent = `Bank (Election A/c): ${inrFmt.format(bank)} · Cash: ${inrFmt.format(cash)} · In-Kind: ${inrFmt.format(inKind)}`;
+        document.getElementById('exp-state-config').value = state.ceilingValue;
+        document.getElementById('exp-result-date').value = state.resultDate || '2027-03-10';
+        const dueDate = addDays(state.resultDate || '2027-03-10', 30);
+        document.getElementById('exp-lodging-text').textContent = `Sec. 78 lodging deadline: ${dueDate} (30 days post-result). Candidate must produce register ≥3× for inspection.`;
+      }
+
+      function renderSilence() {
+        const tbody = document.getElementById('silence-tbody');
+        tbody.innerHTML = '';
+        state.silence.forEach((s, idx) => {
+          const times = formatIstMinus48(s.pollClose);
+          const chs = [
+            s.chAds ? 'Ads' : null,
+            s.chSocial ? 'Social' : null,
+            s.chSms ? 'SMS/IVR' : null
+          ].filter(Boolean);
+          const badgeCls = s.status === 'Verified Complete' ? 'badge--ok' : s.status === 'Freeze Active' ? 'badge--bad' : 'badge--warn';
+          tbody.append(el('tr', {}, [
+            el('th', { scope: 'row' }, [
+              el('span', { text: s.phase }),
+              el('span', { class: 'cell-sub', text: s.note || '—' })
+            ]),
+            el('td', { 'data-label': 'Poll Close (IST)', class: 'num mono', text: times.close || '—' }),
+            el('td', { 'data-label': '48h Freeze Starts', class: 'num mono' }, [el('strong', { text: times.start || '—' })]),
+            el('td', { 'data-label': 'Channels Paused', text: chs.length ? chs.join(', ') : 'None checked yet' }),
+            el('td', { 'data-label': 'Poll Hold' }, [
+              el('span', { class: `badge ${s.chPoll ? 'badge--ok' : 'badge--bad'}`, text: s.chPoll ? 'Confirmed' : 'Pending' })
+            ]),
+            el('td', { 'data-label': 'Status' }, [el('span', { class: `badge ${badgeCls}`, text: s.status })]),
+            el('td', { 'data-label': 'Actions', class: 'no-print' }, [
+              el('div', { class: 'action-cluster' }, [
+                el('button', { type: 'button', class: 'btn btn--sm', 'data-action': 'edit-silence', 'data-idx': idx, text: 'Edit' }),
+                el('button', { type: 'button', class: 'btn btn--sm btn--danger', 'data-action': 'del-silence', 'data-idx': idx, text: 'Delete' })
+              ])
+            ])
+          ]));
+        });
+
+        const memoLines = [
+          'INTERNAL OPS MEMO — SECTION 126 SILENCE-PERIOD FREEZE (48 HOURS PRE-POLL)',
+          'Statutory hook: RPA Sec. 126 binds "any person" during the 48 hours ending with close of poll.',
+          '',
+          ...state.silence.map((s) => {
+            const t = formatIstMinus48(s.pollClose);
+            return `• ${s.phase}\n  FREEZE AT: ${t.start}  →  POLL CLOSE: ${t.close}  | Status: ${s.status}`;
+          }),
+          '',
+          'Required actions at T-48h: (1) Pause paid digital ads & boosted reels, (2) Cancel scheduled social posts, (3) Halt bulk SMS/voice/IVR queues, (4) Hold all opinion-poll / exit-poll graphics, (5) Archive timestamped screenshots of paused dashboards.'
+        ];
+        document.getElementById('freeze-memo-text').textContent = memoLines.join('\n');
+      }
+
+      function renderChecklist() {
+        const container = document.getElementById('checklist-container');
+        container.innerHTML = '';
+        CHECKLIST_ITEMS.forEach((item) => {
+          const checked = Boolean(state.checklist && state.checklist[item.id]);
+          const row = el('div', { class: 'checklist-item' }, [
+            el('input', { type: 'checkbox', id: `chk-${item.id}`, checked, 'data-chk': item.id }),
+            el('label', { for: `chk-${item.id}` }, [
+              el('strong', { text: `[${item.stage}] ` }),
+              document.createTextNode(item.text),
+              el('small', { text: item.ref })
+            ])
+          ]);
+          container.append(row);
+        });
+      }
+
+      function renderBrief() {
+        const evals = state.assets.map(evaluateAsset);
+        const cashByPayee = computeCashTotals();
+        const blockedAssets = state.assets.filter((a, i) => evals[i].status === 'Blocked');
+        const flaggedExp = state.expenses.filter(e => evaluateExpense(e, cashByPayee).length > 0);
+        const totalSpend = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        const [ceilingStr, ceilingLabel] = state.ceilingValue.split('|');
+        const ceiling = Number(ceilingStr) || 4000000;
+        const doneChecks = CHECKLIST_ITEMS.filter(i => state.checklist && state.checklist[i.id]).length;
+
+        const lines = [
+          'SYNTEXHUB COMPLIANCE DESK — WEEKLY AUDIT BRIEF (O40)',
+          `Generated locally: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC  |  Mode: Non-partisan Demo`,
+          '====================================================================',
+          `1. PRE-CERTIFICATION SUMMARY (${state.assets.length} tracked assets)`,
+          `   • Certified & SHA-256 frozen : ${evals.filter(e => e.status === 'Certified').length}`,
+          `   • Pending MCMC decision      : ${evals.filter(e => e.status === 'Pending').length}`,
+          `   • Frozen (Sec. 126)          : ${evals.filter(e => e.status === 'Frozen').length}`,
+          `   • BLOCKED at publish gate    : ${blockedAssets.length}`,
+          ...blockedAssets.map(a => `     - ${a.id} (${a.state}): ${evaluateAsset(a).reasons.join(', ')}`),
+          '',
+          `2. CANDIDATE EXPENDITURE SUMMARY (${state.expenses.length} entries)`,
+          `   • Total logged               : ${inrFmt.format(totalSpend)} / ${inrFmt.format(ceiling)} (${((totalSpend / ceiling) * 100).toFixed(1)}%)`,
+          `   • Ceiling regime             : ${ceilingLabel}`,
+          `   • Sec. 78 30-day lodging due : ${addDays(state.resultDate || '2027-03-10', 30)}`,
+          `   • Cash / payment-mode flags  : ${flaggedExp.length}`,
+          ...flaggedExp.map(e => `     - ${e.voucher} (${e.payee}, ${inrFmt.format(e.amount)}): ${evaluateExpense(e, cashByPayee).join(', ')}`),
+          '',
+          `3. SILENCE-PERIOD WINDOWS (${state.silence.length} phase plans)`,
+          ...state.silence.map(s => `   • ${s.phase} — Freeze: ${formatIstMinus48(s.pollClose).start} (${s.status})`),
+          '',
+          `4. ENGAGEMENT CHECKLIST PROGRESS: ${doneChecks}/${CHECKLIST_ITEMS.length} control points verified`,
+          '--------------------------------------------------------------------',
+          'DISCLAIMER: Operational tracking log only — not legal or tax advice.',
+          'Verify all Ch. 13.13 [U] rules with a CA and election lawyer before launch.'
+        ];
+        document.getElementById('weekly-brief-text').textContent = lines.join('\n');
+      }
+
+      /* Tabs (Modern Web Guidance: focusgroup + fallback + hidden="until-found") */
+      const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+      const tabPanels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+      function selectTab(btn, moveFocus = false) {
+        for (const t of tabButtons) {
+          const active = t === btn;
+          t.setAttribute('aria-selected', String(active));
+          t.toggleAttribute('focusgroupstart', active);
+          const panel = document.querySelector(`[aria-labelledby="${t.id}"]`);
+          if (panel) {
+            if (active) {
+              panel.hidden = false;
+              panel.setAttribute('tabindex', '0');
+            } else {
+              panel.hidden = 'until-found';
+              panel.removeAttribute('tabindex');
+            }
+          }
+        }
+        if (moveFocus) btn.focus();
+        btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectTab(btn, false));
+        if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              selectTab(tabButtons[(idx + 1) % tabButtons.length], true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              selectTab(tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length], true);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              selectTab(tabButtons[0], true);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              selectTab(tabButtons[tabButtons.length - 1], true);
+            }
+          });
+        }
+      });
+
+      tabPanels.forEach((panel) => {
+        panel.addEventListener('beforematch', () => {
+          const btn = document.getElementById(panel.getAttribute('aria-labelledby'));
+          if (btn) selectTab(btn, false);
+        });
+      });
+
+      /* Sortable tables (Modern Web Guidance: invoker commands + click fallback + moveBefore) */
+      function setupSortableTable(tableId, statusId) {
+        const table = document.getElementById(tableId);
+        const status = document.getElementById(statusId);
+        function sortBy(button) {
+          const th = button.closest('th');
+          const tbody = table.tBodies[0];
+          const direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+          for (const header of table.tHead.rows[0].cells) header.removeAttribute('aria-sort');
+          th.setAttribute('aria-sort', direction);
+          const idx = th.cellIndex;
+          const type = th.dataset.type || 'text';
+          const factor = direction === 'ascending' ? 1 : -1;
+          const val = (row) => row.cells[idx]?.dataset.value ?? row.cells[idx]?.textContent.trim() ?? '';
+          const rows = [...tbody.rows].sort((a, b) =>
+            factor * (type === 'number' ? Number(val(a)) - Number(val(b)) : collator.compare(val(a), val(b)))
+          );
+          for (const row of rows) {
+            if (typeof tbody.moveBefore === 'function') tbody.moveBefore(row, null);
+            else tbody.append(row);
+          }
+          status.textContent = `Sorted by ${button.textContent.trim()}, ${direction}, ${rows.length} rows`;
+        }
+        table.addEventListener('command', (e) => {
+          if (e.command === '--sort') sortBy(e.source);
+        });
+        if (!('commandForElement' in HTMLButtonElement.prototype)) {
+          for (const button of table.tHead.querySelectorAll('button[command="--sort"]')) {
+            button.addEventListener('click', () => sortBy(button));
+          }
+        }
+      }
+      setupSortableTable('precert-table', 'asset-sort-status');
+      setupSortableTable('exp-table', 'exp-sort-status');
+
+      /* Copy button (Modern Web Guidance: invoker commands + fallback + VoiceOver dedup) */
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try { return document.execCommand('copy'); } finally { field.remove(); prev?.focus({ preventScroll: true }); }
+      }
+      const copyTimers = new WeakMap();
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastCopyMsg) message += '\u00A0';
+        lastCopyMsg = message;
+        if (tip) tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { if (tip) tip.textContent = message; });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 2000));
+      }
+      async function handleCopy(button, target) {
+        const text = target.matches('input, textarea') ? target.value : (target.textContent || '').trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+          else if (!legacyCopy(text)) throw new Error('Copy failed');
+          reportCopy(button, true);
+        } catch {
+          if (legacyCopy(text)) reportCopy(button, true);
+          else reportCopy(button, false);
+        }
+      }
+      document.addEventListener('command', (e) => {
+        if (e.command === '--copy') handleCopy(e.source, e.target);
+      }, true);
+      if (!('CommandEvent' in window)) {
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          const tgt = document.getElementById(btn.getAttribute('commandfor'));
+          if (tgt) handleCopy(btn, tgt);
+        });
+      }
+
+      /* Dialog light-dismiss fallback for browsers without closedby */
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
+          dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+        }
+      }
+
+      /* Validation helper (blur to validate, input to clear) */
+      function bindFieldValidation(input, errId, msgFn) {
+        const err = document.getElementById(errId);
+        const validate = () => {
+          const msg = msgFn(input.value.trim());
+          input.setCustomValidity(msg);
+          input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          if (err) err.textContent = msg;
+          return !msg;
+        };
+        input.addEventListener('blur', validate);
+        input.addEventListener('input', () => {
+          if (input.getAttribute('aria-invalid') === 'true') validate();
+          else { input.setCustomValidity(''); if (err) err.textContent = ''; }
+        });
+        return validate;
+      }
+
+      const vAssetId = bindFieldValidation(document.getElementById('a-id'), 'a-id-err', v => v ? '' : 'Enter a unique Asset ID (e.g. AST-2027-006).');
+      const vAssetTitle = bindFieldValidation(document.getElementById('a-title'), 'a-title-err', v => v ? '' : 'Enter a creative title.');
+      const vAssetFiler = bindFieldValidation(document.getElementById('a-filer'), 'a-filer-err', v => v ? '' : 'Enter the client filer name (never the vendor).');
+      const vExpVoucher = bindFieldValidation(document.getElementById('e-voucher'), 'e-voucher-err', v => v ? '' : 'Enter a voucher or invoice number.');
+      const vExpPayee = bindFieldValidation(document.getElementById('e-payee'), 'e-payee-err', v => v ? '' : 'Enter the payee or vendor name.');
+      const vExpAmount = bindFieldValidation(document.getElementById('e-amount'), 'e-amount-err', v => Number(v) > 0 ? '' : 'Enter an amount greater than ₹0.');
+
+      /* Asset modal logic */
+      const assetDlg = document.getElementById('asset-dialog');
+      const assetForm = document.getElementById('asset-form');
+      function openAssetModal(idx = -1) {
+        assetForm.reset();
+        document.getElementById('a-edit-index').value = String(idx);
+        ['a-id-err', 'a-title-err', 'a-filer-err'].forEach(id => document.getElementById(id).textContent = '');
+        ['a-id', 'a-title', 'a-filer'].forEach(id => document.getElementById(id).removeAttribute('aria-invalid'));
+        if (idx >= 0) {
+          const a = state.assets[idx];
+          document.getElementById('asset-dialog-title').textContent = `Edit Asset ${a.id}`;
+          document.getElementById('a-id').value = a.id;
+          document.getElementById('a-state').value = a.state;
+          document.getElementById('a-title').value = a.title;
+          document.getElementById('a-media').value = a.media;
+          document.getElementById('a-applicant-type').value = a.applicantType;
+          document.getElementById('a-filer').value = a.filer;
+          document.getElementById('a-submit-date').value = a.submitDate;
+          document.getElementById('a-cert').value = a.certNo || '';
+          document.getElementById('a-committee').value = a.committee || '';
+          document.getElementById('a-est-cost').value = a.estCost || 0;
+          document.getElementById('a-status').value = a.workflowStatus;
+          document.getElementById('a-approver').value = a.approver || '';
+          document.getElementById('a-is-ai').checked = Boolean(a.isAi);
+          document.getElementById('a-ai-label').checked = Boolean(a.aiLabel);
+          document.getElementById('a-consent-ref').value = a.consentRef || '';
+          document.getElementById('a-mcc-neutral').checked = Boolean(a.mccNeutral);
+          document.getElementById('a-mcc-govt').checked = Boolean(a.mccGovt);
+          document.getElementById('a-mcc-clean').checked = Boolean(a.mccClean);
+          document.getElementById('a-vendor-own').checked = Boolean(a.vendorOwn);
+        } else {
+          document.getElementById('asset-dialog-title').textContent = 'Add Paid / Campaign Asset';
+          document.getElementById('a-id').value = `AST-2027-${String(state.assets.length + 1).padStart(3, '0')}`;
+          document.getElementById('a-submit-date').value = new Date().toISOString().slice(0, 10);
+          document.getElementById('a-mcc-neutral').checked = true;
+          document.getElementById('a-mcc-govt').checked = true;
+          document.getElementById('a-mcc-clean').checked = true;
+        }
+        assetDlg.showModal();
+        document.getElementById('a-title').focus();
+      }
+      document.getElementById('btn-add-asset').addEventListener('click', () => openAssetModal(-1));
+      document.getElementById('asset-dialog-close').addEventListener('click', () => assetDlg.close());
+      document.getElementById('asset-dialog-cancel').addEventListener('click', () => assetDlg.close());
+      assetForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok1 = vAssetId(), ok2 = vAssetTitle(), ok3 = vAssetFiler();
+        if (!ok1 || !ok2 || !ok3) {
+          (!ok1 ? document.getElementById('a-id') : !ok2 ? document.getElementById('a-title') : document.getElementById('a-filer')).focus();
+          return;
+        }
+        const idx = Number(document.getElementById('a-edit-index').value);
+        const existingHash = idx >= 0 ? state.assets[idx] : {};
+        const record = {
+          id: document.getElementById('a-id').value.trim(),
+          state: document.getElementById('a-state').value,
+          title: document.getElementById('a-title').value.trim(),
+          media: document.getElementById('a-media').value,
+          applicantType: document.getElementById('a-applicant-type').value,
+          filer: document.getElementById('a-filer').value.trim(),
+          submitDate: document.getElementById('a-submit-date').value,
+          certNo: document.getElementById('a-cert').value.trim(),
+          committee: document.getElementById('a-committee').value.trim(),
+          estCost: Number(document.getElementById('a-est-cost').value || 0),
+          workflowStatus: document.getElementById('a-status').value,
+          approver: document.getElementById('a-approver').value.trim(),
+          isAi: document.getElementById('a-is-ai').checked,
+          aiLabel: document.getElementById('a-ai-label').checked,
+          consentRef: document.getElementById('a-consent-ref').value.trim(),
+          mccNeutral: document.getElementById('a-mcc-neutral').checked,
+          mccGovt: document.getElementById('a-mcc-govt').checked,
+          mccClean: document.getElementById('a-mcc-clean').checked,
+          vendorOwn: document.getElementById('a-vendor-own').checked,
+          sha256: existingHash.sha256 || '',
+          hashSource: existingHash.hashSource || '',
+          hashLockedAt: existingHash.hashLockedAt || ''
+        };
+        if (idx >= 0) state.assets[idx] = record;
+        else state.assets.push(record);
+        saveState();
+        renderAll();
+        assetDlg.close();
+        showToast(idx >= 0 ? `Updated ${record.id}` : `Added ${record.id}`);
+      });
+
+      /* Expense modal logic */
+      const expDlg = document.getElementById('exp-dialog');
+      const expForm = document.getElementById('exp-form');
+      function openExpModal(idx = -1) {
+        expForm.reset();
+        document.getElementById('e-edit-index').value = String(idx);
+        ['e-voucher-err', 'e-payee-err', 'e-amount-err'].forEach(id => document.getElementById(id).textContent = '');
+        ['e-voucher', 'e-payee', 'e-amount'].forEach(id => document.getElementById(id).removeAttribute('aria-invalid'));
+        if (idx >= 0) {
+          const ex = state.expenses[idx];
+          document.getElementById('exp-dialog-title').textContent = `Edit Voucher ${ex.voucher}`;
+          document.getElementById('e-voucher').value = ex.voucher;
+          document.getElementById('e-date').value = ex.date;
+          document.getElementById('e-payee').value = ex.payee;
+          document.getElementById('e-category').value = ex.category;
+          document.getElementById('e-asset-ref').value = ex.assetRef || '';
+          document.getElementById('e-mode').value = ex.mode;
+          document.getElementById('e-amount').value = ex.amount;
+          document.getElementById('e-ref').value = ex.ref || '';
+          document.getElementById('e-election-acct').checked = Boolean(ex.fromElectionAcct);
+        } else {
+          document.getElementById('exp-dialog-title').textContent = 'Log Candidate Expenditure Entry';
+          document.getElementById('e-voucher').value = `INV-2027-${String(state.expenses.length + 1).padStart(3, '0')}`;
+          document.getElementById('e-date').value = new Date().toISOString().slice(0, 10);
+          document.getElementById('e-election-acct').checked = true;
+        }
+        expDlg.showModal();
+        document.getElementById('e-payee').focus();
+      }
+      document.getElementById('btn-add-expense').addEventListener('click', () => openExpModal(-1));
+      document.getElementById('exp-dialog-close').addEventListener('click', () => expDlg.close());
+      document.getElementById('exp-dialog-cancel').addEventListener('click', () => expDlg.close());
+      expForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok1 = vExpVoucher(), ok2 = vExpPayee(), ok3 = vExpAmount();
+        if (!ok1 || !ok2 || !ok3) {
+          (!ok1 ? document.getElementById('e-voucher') : !ok2 ? document.getElementById('e-payee') : document.getElementById('e-amount')).focus();
+          return;
+        }
+        const idx = Number(document.getElementById('e-edit-index').value);
+        const rec = {
+          voucher: document.getElementById('e-voucher').value.trim(),
+          date: document.getElementById('e-date').value,
+          payee: document.getElementById('e-payee').value.trim(),
+          category: document.getElementById('e-category').value,
+          assetRef: document.getElementById('e-asset-ref').value.trim(),
+          mode: document.getElementById('e-mode').value,
+          amount: Number(document.getElementById('e-amount').value),
+          ref: document.getElementById('e-ref').value.trim(),
+          fromElectionAcct: document.getElementById('e-election-acct').checked
+        };
+        if (idx >= 0) state.expenses[idx] = rec;
+        else state.expenses.push(rec);
+        saveState();
+        renderAll();
+        expDlg.close();
+        showToast(idx >= 0 ? `Updated ${rec.voucher}` : `Logged ${rec.voucher}`);
+      });
+
+      /* Silence modal logic */
+      const silDlg = document.getElementById('silence-dialog');
+      const silForm = document.getElementById('silence-form');
+      function openSilenceModal(idx = -1) {
+        silForm.reset();
+        document.getElementById('s-edit-index').value = String(idx);
+        if (idx >= 0) {
+          const s = state.silence[idx];
+          document.getElementById('silence-dialog-title').textContent = 'Edit Silence-Period Plan';
+          document.getElementById('s-phase').value = s.phase;
+          document.getElementById('s-poll-close').value = s.pollClose;
+          document.getElementById('s-status').value = s.status;
+          document.getElementById('s-ch-ads').checked = Boolean(s.chAds);
+          document.getElementById('s-ch-social').checked = Boolean(s.chSocial);
+          document.getElementById('s-ch-sms').checked = Boolean(s.chSms);
+          document.getElementById('s-ch-poll').checked = Boolean(s.chPoll);
+          document.getElementById('s-note').value = s.note || '';
+        } else {
+          document.getElementById('silence-dialog-title').textContent = 'Add Silence-Period Freeze Plan';
+          document.getElementById('s-poll-close').value = '2027-02-22T18:00';
+        }
+        silDlg.showModal();
+        document.getElementById('s-phase').focus();
+      }
+      document.getElementById('btn-add-silence').addEventListener('click', () => openSilenceModal(-1));
+      document.getElementById('silence-dialog-close').addEventListener('click', () => silDlg.close());
+      document.getElementById('silence-dialog-cancel').addEventListener('click', () => silDlg.close());
+      silForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phase = document.getElementById('s-phase').value.trim();
+        const pollClose = document.getElementById('s-poll-close').value;
+        if (!phase || !pollClose) return;
+        const idx = Number(document.getElementById('s-edit-index').value);
+        const rec = {
+          phase,
+          pollClose,
+          status: document.getElementById('s-status').value,
+          chAds: document.getElementById('s-ch-ads').checked,
+          chSocial: document.getElementById('s-ch-social').checked,
+          chSms: document.getElementById('s-ch-sms').checked,
+          chPoll: document.getElementById('s-ch-poll').checked,
+          note: document.getElementById('s-note').value.trim()
+        };
+        if (idx >= 0) state.silence[idx] = rec;
+        else state.silence.push(rec);
+        saveState();
+        renderAll();
+        silDlg.close();
+        showToast('Silence-period plan saved');
+      });
+
+      /* Delegated table row actions */
+      document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        const act = btn.dataset.action;
+        if (act === 'edit-asset') openAssetModal(idx);
+        else if (act === 'del-asset') { state.assets.splice(idx, 1); saveState(); renderAll(); showToast('Asset removed'); }
+        else if (act === 'edit-exp') openExpModal(idx);
+        else if (act === 'del-exp') { state.expenses.splice(idx, 1); saveState(); renderAll(); showToast('Expenditure entry removed'); }
+        else if (act === 'edit-silence') openSilenceModal(idx);
+        else if (act === 'del-silence') { state.silence.splice(idx, 1); saveState(); renderAll(); showToast('Freeze window removed'); }
+      });
+
+      /* Filters & settings */
+      ['f-asset-q', 'f-asset-state', 'f-asset-status'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderAssets);
+        document.getElementById(id).addEventListener('change', renderAssets);
+      });
+      document.getElementById('btn-clear-asset-filters').addEventListener('click', () => {
+        document.getElementById('precert-filter-form').reset();
+        renderAssets();
+      });
+      document.getElementById('exp-state-config').addEventListener('change', (e) => {
+        state.ceilingValue = e.target.value;
+        saveState(); renderExpenses(); renderBrief();
+      });
+      document.getElementById('exp-result-date').addEventListener('change', (e) => {
+        state.resultDate = e.target.value;
+        saveState(); renderExpenses(); renderBrief();
+      });
+      document.getElementById('checklist-container').addEventListener('change', (e) => {
+        const id = e.target.dataset.chk;
+        if (!id) return;
+        if (!state.checklist) state.checklist = {};
+        state.checklist[id] = e.target.checked;
+        saveState(); renderBrief();
+      });
+
+      /* Real Web Crypto SHA-256 Master-Freeze */
+      async function sha256Hex(arrayBuffer) {
+        const hashBuf = await crypto.subtle.digest('SHA-256', arrayBuffer);
+        return [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let lastHashLabel = '';
+      document.getElementById('hash-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        const out = document.getElementById('hash-result-box');
+        if (!file) return;
+        out.textContent = `Hashing ${file.name} locally…`;
+        const buf = await file.arrayBuffer();
+        lastHashedDigest = await sha256Hex(buf);
+        lastHashLabel = `${file.name} (${file.size.toLocaleString('en-IN')} bytes)`;
+        out.innerHTML = '';
+        out.append(
+          el('strong', { text: `Computed SHA-256 for ${lastHashLabel}:` }),
+          el('div', { class: 'mono', style: 'margin-top:4px;', text: lastHashedDigest })
+        );
+        document.getElementById('btn-bind-hash').disabled = false;
+        document.getElementById('btn-verify-hash').disabled = false;
+      });
+      document.getElementById('btn-hash-text').addEventListener('click', async () => {
+        const txt = document.getElementById('hash-computed-text').value;
+        const out = document.getElementById('hash-result-box');
+        if (!txt.trim()) { out.textContent = 'Paste some transcript or SMS text first.'; return; }
+        lastHashedDigest = await sha256Hex(new TextEncoder().encode(txt));
+        lastHashLabel = `Text transcript (${txt.length} chars)`;
+        out.innerHTML = '';
+        out.append(
+          el('strong', { text: `Computed SHA-256 for ${lastHashLabel}:` }),
+          el('div', { class: 'mono', style: 'margin-top:4px;', text: lastHashedDigest })
+        );
+        document.getElementById('btn-bind-hash').disabled = false;
+        document.getElementById('btn-verify-hash').disabled = false;
+      });
+      document.getElementById('btn-bind-hash').addEventListener('click', () => {
+        const idx = Number(document.getElementById('hash-target-asset').value);
+        if (!lastHashedDigest || !state.assets[idx]) return;
+        state.assets[idx].sha256 = lastHashedDigest;
+        state.assets[idx].hashSource = lastHashLabel;
+        state.assets[idx].hashLockedAt = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+        saveState(); renderAll();
+        showToast(`Master SHA-256 frozen onto ${state.assets[idx].id}`);
+      });
+      document.getElementById('btn-verify-hash').addEventListener('click', () => {
+        const idx = Number(document.getElementById('hash-target-asset').value);
+        const a = state.assets[idx];
+        const out = document.getElementById('hash-result-box');
+        if (!a || !lastHashedDigest) return;
+        out.innerHTML = '';
+        if (!a.sha256) {
+          out.append(el('span', { class: 'badge badge--warn', text: 'NO FROZEN HASH ON RECORD' }), document.createTextNode(` ${a.id} has no saved master fingerprint yet.`));
+        } else if (a.sha256.toLowerCase() === lastHashedDigest.toLowerCase()) {
+          out.append(el('span', { class: 'badge badge--ok', text: 'MATCH — UNMODIFIED MASTER' }), document.createTextNode(` Verified byte-for-byte identical to frozen ${a.id}.`));
+        } else {
+          out.append(el('span', { class: 'badge badge--bad', text: 'TAMPER ALERT — MISMATCH!' }), document.createTextNode(` File differs from certified master ${a.id}. Re-certification required before publication.`));
+        }
+      });
+
+      /* Exports, Import, Reset, Print */
+      document.getElementById('btn-export-bundle').addEventListener('click', () => {
+        downloadFile('syntexhub-o40-audit-bundle.json', JSON.stringify(state, null, 2), 'application/json');
+        showToast('Exported JSON audit bundle');
+      });
+      document.getElementById('btn-export-precert-csv').addEventListener('click', () => {
+        const header = ['AssetID', 'State', 'Title', 'Media', 'ApplicantType', 'LeadDays', 'ClientFiler', 'SubmitDate', 'EarliestLive', 'MCMCCertNo', 'Committee', 'EstCostINR', 'IsAI', 'AILabelled', 'ConsentRef', 'MCCPass', 'VendorNameTrap', 'SHA256', 'GateStatus', 'GateReasons'];
+        const rows = state.assets.map(a => {
+          const ev = evaluateAsset(a);
+          const lead = a.applicantType === 'other' ? 7 : 3;
+          return [a.id, a.state, a.title, a.media, a.applicantType, lead, a.filer, a.submitDate, addDays(a.submitDate, lead), a.certNo, a.committee, a.estCost, a.isAi, a.aiLabel, a.consentRef, (a.mccNeutral && a.mccGovt && a.mccClean), a.vendorOwn, a.sha256, ev.status, ev.reasons.join(' | ')].map(escapeCsv).join(',');
+        });
+        downloadFile('o40-precertification-log.csv', [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported pre-certification CSV');
+      });
+      document.getElementById('btn-export-exp-csv').addEventListener('click', () => {
+        const cashByPayee = computeCashTotals();
+        const header = ['VoucherNo', 'Date', 'Payee', 'Category', 'LinkedAssetID', 'PaymentMode', 'FromElectionAcct', 'Reference', 'AmountINR', 'ComplianceStatus', 'Flags'];
+        const rows = state.expenses.map(e => {
+          const flags = evaluateExpense(e, cashByPayee);
+          return [e.voucher, e.date, e.payee, e.category, e.assetRef, e.mode, e.fromElectionAcct, e.ref, e.amount, flags.length ? 'FLAGGED' : 'COMPLIANT', flags.join(' | ')].map(escapeCsv).join(',');
+        });
+        downloadFile('o40-candidate-expenditure-register.csv', [header.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+        showToast('Exported expenditure register CSV');
+      });
+      document.getElementById('input-import-json').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (!Array.isArray(parsed.assets) || !Array.isArray(parsed.expenses)) throw new Error('Invalid schema');
+          state = parsed;
+          saveState(); renderAll();
+          showToast('Imported audit bundle');
+        } catch {
+          showToast('Import failed — select a valid O40 JSON bundle');
+        }
+        e.target.value = '';
+      });
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state = defaultState();
+        lastHashedDigest = '';
+        lastHashLabel = '';
+        document.getElementById('hash-file-input').value = '';
+        document.getElementById('hash-computed-text').value = '';
+        document.getElementById('btn-bind-hash').disabled = true;
+        document.getElementById('btn-verify-hash').disabled = true;
+        document.getElementById('hash-result-box').textContent = 'No file hashed yet. Select a file or paste transcript text above.';
+        saveState(); renderAll();
+        showToast('Demo data restored');
+      });
+      ['btn-print-brief', 'btn-print-brief-2'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => window.print());
+      });
+
+      /* Initial render */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
