@@ -553,6 +553,22 @@ body {
 }
 .result-box.is-ok { background: var(--verify-soft); border-color: #99d5ce; color: #0b4f4a; }
 .result-box.is-bad { background: var(--bad-soft); border-color: #fca5a5; color: #7f1d1d; }
+.mini-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copy .tip--dark {
+  color: var(--verify);
+}
+.copy button[data-failed] + .tip--dark {
+  color: var(--bad);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* Pricing */
 .pricing-card {

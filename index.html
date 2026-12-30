@@ -213,22 +213,38 @@
 
         <div class="workbench">
           <div class="card">
-            <h3>1. Local SHA-256 Master-Freeze Hasher</h3>
-            <p>Rule: <em>“A certified ad that is later edited is an uncertified ad.”</em> Compute a cryptographic fingerprint of any script or final media file locally.</p>
+            <h3>1. Video &amp; Script Seal Check (Tamper Proof)</h3>
+            <p>Like a <strong>digital wax seal</strong>: once an ad or script is approved, lock its code here. Later, re-check it — if even <strong>1 letter or 1 video frame</strong> changed, you catch it instantly. Nothing leaves your phone or computer.</p>
             <div class="field">
-              <label for="mini-hash-input">Ad caption, SMS copy, or attested transcript</label>
-              <textarea id="mini-hash-input" rows="3" placeholder="Paste final approved copy to freeze its SHA-256 digest..."></textarea>
+              <label for="mini-hash-input">Option A — Text (ad caption, SMS, or script)</label>
+              <textarea id="mini-hash-input" rows="2" placeholder="Type or paste an approved caption or message..."></textarea>
             </div>
-            <div class="field">
-              <label for="mini-hash-file">Or pick any local file (MP4, PNG, WAV, PDF)</label>
+            <div class="mini-btn-row">
+              <button type="button" class="btn btn--verify btn--sm" id="mini-seal-text-btn">Seal Text as Original</button>
+              <button type="button" class="btn btn--sm" id="mini-check-text-btn" disabled>Check Text for Changes</button>
+            </div>
+            <div class="field" style="margin-block-start:0.35rem;">
+              <label for="mini-hash-file">Option B — File (video MP4, image, audio, PDF)</label>
               <input type="file" id="mini-hash-file">
             </div>
-            <button type="button" class="btn btn--verify btn--sm" id="mini-hash-btn">Compute Text SHA-256</button>
-            <div id="mini-hash-output" class="result-box" role="status" aria-live="polite">No fingerprint computed yet.</div>
+            <div class="mini-btn-row">
+              <button type="button" class="btn btn--verify btn--sm" id="mini-seal-file-btn" disabled>Seal File as Original</button>
+              <button type="button" class="btn btn--sm" id="mini-check-file-btn" disabled>Check File for Changes</button>
+            </div>
+            <div id="mini-hash-locked" class="result-box" hidden></div>
+            <div id="mini-hash-output" class="result-box" role="status" aria-live="polite">Step 1: Type text or pick a file, then tap <strong>Seal as Original</strong>. Step 2: Change even 1 letter (or pick an edited file) and tap <strong>Check for Changes</strong>.</div>
+            <div class="mini-btn-row" id="mini-copy-row" hidden>
+              <span class="copy">
+                <span class="sr-only" id="mini-seal-code-val"></span>
+                <button type="button" class="btn btn--sm" command="--copy" commandfor="mini-seal-code-val" aria-label="Copy SHA-256 seal code">Copy Seal Code</button>
+                <span class="tip tip--dark" role="status"></span>
+              </span>
+              <button type="button" class="btn btn--sm" id="mini-hash-clear-btn">Clear Lock</button>
+            </div>
           </div>
 
           <div class="card">
-            <h3>2. Candidate Payment-Mode Quick Check (₹10,000 Rule)</h3>
+            <h3>2. ₹10,000 Cash-Rule Quick Check</h3>
             <p>Checks single-transaction limits per the Candidate Handbook (2023): cash is capped at ₹10,000 <strong>total per single payee</strong> across the entire election.</p>
             <div class="field">
               <label for="mini-cash-amt">Payment Amount (₹ INR)</label>

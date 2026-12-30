@@ -105,50 +105,170 @@
     });
   }
 
-  /* Landing page interactive SHA-256 Master-Freeze Tester */
-  const hashBtn = document.getElementById('mini-hash-btn');
+  /* Landing page interactive Video & Script Seal Check (Local SHA-256) */
   const hashInput = document.getElementById('mini-hash-input');
   const hashFile = document.getElementById('mini-hash-file');
+  const sealTextBtn = document.getElementById('mini-seal-text-btn');
+  const checkTextBtn = document.getElementById('mini-check-text-btn');
+  const sealFileBtn = document.getElementById('mini-seal-file-btn');
+  const checkFileBtn = document.getElementById('mini-check-file-btn');
+  const clearLockBtn = document.getElementById('mini-hash-clear-btn');
+  const lockedBox = document.getElementById('mini-hash-locked');
   const hashOut = document.getElementById('mini-hash-output');
+  const copyRow = document.getElementById('mini-copy-row');
+  const copyVal = document.getElementById('mini-seal-code-val');
+
+  let lockedSeal = null; // { kind: 'text'|'file', label: string, hex: string }
 
   async function sha256Hex(buffer) {
     const digest = await crypto.subtle.digest('SHA-256', buffer);
     return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
 
-  if (hashBtn && hashInput && hashOut) {
-    hashBtn.addEventListener('click', async () => {
-      const txt = hashInput.value;
-      if (!txt.trim()) {
+  function formatBytes(n) {
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function updateLockedUI() {
+    if (!lockedBox || !copyRow) return;
+    if (!lockedSeal) {
+      lockedBox.hidden = true;
+      copyRow.hidden = true;
+      if (checkTextBtn) checkTextBtn.disabled = true;
+      if (checkFileBtn) checkFileBtn.disabled = true;
+      return;
+    }
+    lockedBox.hidden = false;
+    lockedBox.className = 'result-box';
+    lockedBox.innerHTML = '';
+    const hdr = document.createElement('strong');
+    hdr.textContent = `LOCKED ORIGINAL (${lockedSeal.kind.toUpperCase()}): `;
+    const lbl = document.createElement('span');
+    lbl.textContent = lockedSeal.label;
+    const code = document.createElement('span');
+    code.className = 'mono';
+    code.textContent = lockedSeal.hex;
+    lockedBox.append(hdr, lbl, document.createElement('br'), code);
+    if (copyVal) copyVal.textContent = lockedSeal.hex;
+    copyRow.hidden = false;
+    if (checkTextBtn) checkTextBtn.disabled = false;
+    if (checkFileBtn) checkFileBtn.disabled = !(hashFile && hashFile.files && hashFile.files[0]);
+  }
+
+  function showCompare(isMatch, currentLabel, currentHex) {
+    hashOut.innerHTML = '';
+    if (isMatch) {
+      hashOut.className = 'result-box is-ok';
+      const t = document.createElement('strong');
+      t.textContent = 'EXACT MATCH — Unedited original!';
+      const p = document.createElement('div');
+      p.textContent = `${currentLabel} matches your locked original byte-for-byte.`;
+      hashOut.append(t, p);
+    } else {
+      hashOut.className = 'result-box is-bad';
+      const t = document.createElement('strong');
+      t.textContent = 'CHANGED — Not the same as locked original!';
+      const p = document.createElement('div');
+      p.textContent = `Because ${currentLabel} is different, its seal code changed — re-approval is required before posting.`;
+      const c1 = document.createElement('div');
+      c1.className = 'mono';
+      c1.style.marginTop = '0.35rem';
+      c1.textContent = `Original: ${lockedSeal.hex.slice(0, 24)}…`;
+      const c2 = document.createElement('div');
+      c2.className = 'mono';
+      c2.textContent = `Current : ${currentHex.slice(0, 24)}…`;
+      hashOut.append(t, p, c1, c2);
+    }
+  }
+
+  async function hashSelectedFile() {
+    const file = hashFile?.files?.[0];
+    if (!file) return null;
+    if (file.size > 200 * 1024 * 1024) {
+      hashOut.className = 'result-box is-bad';
+      hashOut.textContent = `File is ${formatBytes(file.size)} — pick a file under 200 MB for phone/browser testing.`;
+      return null;
+    }
+    hashOut.className = 'result-box';
+    hashOut.textContent = `Reading ${file.name} (${formatBytes(file.size)}) on your device…`;
+    const hex = await sha256Hex(await file.arrayBuffer());
+    return { kind: 'file', label: `${file.name} (${formatBytes(file.size)})`, hex };
+  }
+
+  if (hashFile && sealFileBtn && checkFileBtn && hashOut) {
+    hashFile.addEventListener('change', () => {
+      const f = hashFile.files?.[0];
+      sealFileBtn.disabled = !f;
+      checkFileBtn.disabled = !(f && lockedSeal);
+      if (f) {
         hashOut.className = 'result-box';
-        hashOut.textContent = 'Enter a short ad caption, SMS line, or script excerpt above first.';
-        return;
+        hashOut.innerHTML = '';
+        const b = document.createElement('strong');
+        b.textContent = `Selected file: ${f.name} (${formatBytes(f.size)}). `;
+        hashOut.append(b, document.createTextNode(lockedSeal ? 'Tap "Check File for Changes" or "Seal File as Original".' : 'Tap "Seal File as Original" to lock its fingerprint.'));
       }
-      const hex = await sha256Hex(new TextEncoder().encode(txt));
+    });
+
+    sealFileBtn.addEventListener('click', async () => {
+      const res = await hashSelectedFile();
+      if (!res) return;
+      lockedSeal = res;
+      updateLockedUI();
       hashOut.className = 'result-box is-ok';
       hashOut.innerHTML = '';
-      const title = document.createElement('strong');
-      title.textContent = 'Frozen locally (never uploaded) — SHA-256: ';
-      const code = document.createElement('span');
-      code.className = 'mono';
-      code.textContent = hex;
-      hashOut.append(title, document.createElement('br'), code);
+      const b = document.createElement('strong');
+      b.textContent = `Sealed file: ${res.label}. `;
+      hashOut.append(b, document.createTextNode('Now pick an edited copy (or re-pick the same file) and tap "Check File for Changes".'));
+    });
+
+    checkFileBtn.addEventListener('click', async () => {
+      if (!lockedSeal) return;
+      const res = await hashSelectedFile();
+      if (!res) return;
+      showCompare(res.hex === lockedSeal.hex, res.label, res.hex);
     });
   }
 
-  if (hashFile && hashOut) {
-    hashFile.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const hex = await sha256Hex(await file.arrayBuffer());
+  if (sealTextBtn && checkTextBtn && hashInput && hashOut) {
+    sealTextBtn.addEventListener('click', async () => {
+      const txt = hashInput.value;
+      if (!txt.trim()) {
+        hashOut.className = 'result-box';
+        hashOut.textContent = 'Type a short message or ad caption in Option A first.';
+        return;
+      }
+      const hex = await sha256Hex(new TextEncoder().encode(txt));
+      const preview = txt.length > 28 ? `${txt.slice(0, 28)}…` : txt;
+      lockedSeal = { kind: 'text', label: `"${preview}" (${txt.length} chars)`, hex };
+      updateLockedUI();
       hashOut.className = 'result-box is-ok';
       hashOut.innerHTML = '';
-      const title = document.createElement('strong');
-      title.textContent = `${file.name} (${file.size.toLocaleString('en-IN')} bytes) — SHA-256:`;
-      const code = document.createElement('span');
-      code.className = 'mono';
-      code.textContent = hex;
-      hashOut.append(title, document.createElement('br'), code);
+      const b = document.createElement('strong');
+      b.textContent = `Sealed text (${txt.length} chars). `;
+      hashOut.append(b, document.createTextNode('Now change even 1 letter in the box above and tap "Check Text for Changes" to see the tamper alert.'));
+    });
+
+    checkTextBtn.addEventListener('click', async () => {
+      if (!lockedSeal) return;
+      const txt = hashInput.value;
+      if (!txt.trim()) {
+        hashOut.className = 'result-box';
+        hashOut.textContent = 'Type text in Option A to compare against your locked original.';
+        return;
+      }
+      const hex = await sha256Hex(new TextEncoder().encode(txt));
+      showCompare(hex === lockedSeal.hex, `current text (${txt.length} chars)`, hex);
+    });
+  }
+
+  if (clearLockBtn && hashOut) {
+    clearLockBtn.addEventListener('click', () => {
+      lockedSeal = null;
+      updateLockedUI();
+      hashOut.className = 'result-box';
+      hashOut.textContent = 'Lock cleared. Type text or pick a file, then tap Seal as Original.';
     });
   }
 
