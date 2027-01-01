@@ -413,7 +413,7 @@ body {
   align-items: center;
   padding: 0.16rem 0.52rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -790,6 +790,8 @@ body {
   gap: 1rem;
 }
 .footer-links a {
+  display: inline-block;
+  padding-block: 0.2rem; /* keeps each link a 24px+ tap target on phones */
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -920,7 +922,7 @@ body {
 }
 .contact-form .field--full { grid-column: 1 / -1; }
 .contact-form .mini-btn-row { flex-wrap: wrap; }
-.form-note { font-size: 0.8rem; color: var(--text-faint); margin: 0; }
+.form-note { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
 .form-note a { color: var(--accent); }
 
 /* Sample deliverable (document look) */
@@ -991,6 +993,8 @@ body {
 /* Small screens: let a single header button wrap instead of forcing the page wider */
 @media (max-width: 560px) {
   .header-inner { flex-wrap: nowrap; gap: 0.5rem; }
+  /* a header with several inline buttons (404 page) stacks them instead of widening the page */
+  .header-inner .site-nav:not(:has([popover])) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; flex-shrink: 1; }
   .header-inner .header-cta, .header-inner .btn--sm {
     white-space: normal;
     text-align: center;
