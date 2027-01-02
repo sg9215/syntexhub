@@ -130,9 +130,9 @@
       '',
       `Reply to: ${val('cf-email')}`,
     ].join('\n');
-    const href = `mailto:admin@syntexhub.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:syntexhub@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const status = document.getElementById('cf-status');
-    if (status) status.textContent = 'Your email app should open now with the request filled in. If it did not, copy admin@syntexhub.com and send the details directly.';
+    if (status) status.textContent = 'Your email app should open now with the request filled in. If it did not, copy syntexhub@gmail.com and send the details directly.';
     window.location.href = href;
   });
 })();
